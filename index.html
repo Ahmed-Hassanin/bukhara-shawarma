@@ -1,0 +1,1429 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>بخاري شاورما | BUKHARA SHAWARMA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  
+  <style>
+    :root {
+      --bg-main: #0c0d0e;
+      --bg-card: #15171a;
+      --bg-elevated: #1f2227;
+      --primary-red: #e50914;
+      --primary-red-hover: #c40812;
+      --accent-flame: #ff3b30;
+      --gold-accent: #e5a93c;
+      --text-white: #ffffff;
+      --text-muted: #9ba1a6;
+      --border-dark: #262a30;
+      --whatsapp-green: #25D366;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-white);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding-bottom: 90px;
+    }
+
+    /* Top Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(12, 13, 14, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-dark);
+      padding: 12px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .flame-icon {
+      width: 38px;
+      height: 38px;
+      background: linear-gradient(135deg, #ff3b30, #e50914);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 1.25rem;
+      box-shadow: 0 4px 15px rgba(229, 9, 20, 0.45);
+    }
+
+    .brand-text h1 {
+      font-size: 1.35rem;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      line-height: 1.1;
+      color: #fff;
+    }
+
+    .brand-text span {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--primary-red);
+      font-family: 'Oswald', sans-serif;
+      letter-spacing: 1.5px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .branch-pill {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-dark);
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: #e2e8f0;
+    }
+
+    .branch-pill i {
+      color: var(--primary-red);
+    }
+
+    .cart-btn-header {
+      background: var(--primary-red);
+      color: white;
+      border: none;
+      padding: 7px 14px;
+      border-radius: 22px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 0 4px 14px rgba(229, 9, 20, 0.35);
+    }
+
+    .cart-btn-header:hover {
+      background: var(--primary-red-hover);
+      transform: translateY(-1px);
+    }
+
+    .cart-badge {
+      background: #fff;
+      color: var(--primary-red);
+      border-radius: 50%;
+      padding: 2px 7px;
+      font-size: 0.75rem;
+      font-weight: 800;
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      background: linear-gradient(180deg, rgba(0,0,0,0.3) 0%, rgba(12,13,14,0.95) 90%), url('assets/images/hero-banner.jpg') center/cover no-repeat;
+      padding: 40px 20px 30px;
+      text-align: center;
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: rgba(229, 9, 20, 0.15);
+      border: 1px solid var(--primary-red);
+      color: #ff5252;
+      padding: 4px 14px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .hero h2 {
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+
+    .hero p.slogan {
+      font-size: 0.95rem;
+      color: #cbd5e1;
+      margin-bottom: 15px;
+    }
+
+    .branch-highlight {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(0,0,0,0.6);
+      border: 1px solid rgba(255,255,255,0.12);
+      padding: 8px 16px;
+      border-radius: 30px;
+      font-size: 0.85rem;
+      color: #f1f5f9;
+    }
+
+    .branch-highlight i {
+      color: var(--primary-red);
+    }
+
+    /* Quick Features Bar */
+    .features-strip {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      padding: 12px 10px;
+      background: #111316;
+      border-bottom: 1px solid var(--border-dark);
+      flex-wrap: wrap;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .features-strip span {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .features-strip i {
+      color: var(--primary-red);
+    }
+
+    /* Category Navigation */
+    .category-nav {
+      position: sticky;
+      top: 63px;
+      z-index: 90;
+      background: var(--bg-main);
+      padding: 12px 16px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    .category-nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    .cat-btn {
+      white-space: nowrap;
+      padding: 8px 18px;
+      border-radius: 25px;
+      background: var(--bg-card);
+      color: var(--text-muted);
+      border: 1px solid var(--border-dark);
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .cat-btn.active, .cat-btn:hover {
+      background: var(--primary-red);
+      color: #ffffff;
+      border-color: var(--primary-red);
+      box-shadow: 0 4px 12px rgba(229, 9, 20, 0.35);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 24px 16px;
+      width: 100%;
+    }
+
+    .section-title {
+      font-size: 1.3rem;
+      font-weight: 800;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #fff;
+      border-right: 4px solid var(--primary-red);
+      padding-right: 10px;
+    }
+
+    /* Product Grid */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 16px;
+      margin-bottom: 35px;
+    }
+
+    .product-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-dark);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .product-card:hover {
+      border-color: rgba(229, 9, 20, 0.4);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+    }
+
+    .card-top {
+      display: flex;
+      padding: 14px;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .card-img-wrap {
+      width: 100px;
+      height: 90px;
+      flex-shrink: 0;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #1e2227;
+      border: 1px solid var(--border-dark);
+    }
+
+    .card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+
+    .product-card:hover .card-img-wrap img {
+      transform: scale(1.05);
+    }
+
+    .card-details {
+      flex: 1;
+    }
+
+    .card-category-badge {
+      font-size: 0.7rem;
+      color: var(--primary-red);
+      font-weight: 700;
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .card-details h3 {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+
+    .card-details p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    .card-actions {
+      background: #111316;
+      border-top: 1px solid var(--border-dark);
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .size-selector {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .size-option {
+      flex: 1;
+      min-width: 65px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-dark);
+      border-radius: 8px;
+      padding: 6px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .size-option.selected {
+      background: rgba(229, 9, 20, 0.15);
+      border-color: var(--primary-red);
+    }
+
+    .size-name {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #cbd5e1;
+      display: block;
+    }
+
+    .size-price {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .add-to-cart-btn {
+      width: 100%;
+      background: var(--primary-red);
+      color: #fff;
+      border: none;
+      padding: 9px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .add-to-cart-btn:hover {
+      background: var(--primary-red-hover);
+    }
+
+    /* Extras Section */
+    .extras-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .extra-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-dark);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .extra-info h4 {
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+
+    .extra-info span {
+      font-size: 0.85rem;
+      color: var(--primary-red);
+      font-weight: 800;
+    }
+
+    .extra-add-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border-dark);
+      color: #fff;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      transition: all 0.2s;
+    }
+
+    .extra-add-btn:hover {
+      background: var(--primary-red);
+      border-color: var(--primary-red);
+    }
+
+    /* Floating Cart Sticky Bar for Mobile */
+    .floating-cart-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(18, 20, 24, 0.96);
+      backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border-dark);
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 95;
+      box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.6);
+    }
+
+    .floating-cart-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .floating-cart-count {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .floating-cart-total {
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: #fff;
+    }
+
+    .floating-cart-btn {
+      background: var(--primary-red);
+      color: #fff;
+      border: none;
+      padding: 11px 22px;
+      border-radius: 28px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 4px 16px rgba(229, 9, 20, 0.45);
+      transition: transform 0.15s;
+    }
+
+    .floating-cart-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* Modal Styling */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.82);
+      backdrop-filter: blur(6px);
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal-content {
+      background: #14171b;
+      border: 1px solid var(--border-dark);
+      border-radius: 20px;
+      width: 100%;
+      max-width: 520px;
+      max-height: 90vh;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+      animation: modalSlide 0.25s ease-out;
+    }
+
+    @keyframes modalSlide {
+      from { transform: translateY(20px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .modal-header {
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--border-dark);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-header h3 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .modal-close {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 1.3rem;
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    .modal-body {
+      padding: 20px;
+      flex: 1;
+      overflow-y: auto;
+    }
+
+    .cart-items-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .cart-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      background: #1b1e23;
+      border: 1px solid var(--border-dark);
+      border-radius: 12px;
+    }
+
+    .cart-item-name {
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .cart-item-meta {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .cart-item-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .qty-btn {
+      width: 28px;
+      height: 28px;
+      background: #282c34;
+      border: 1px solid var(--border-dark);
+      color: #fff;
+      border-radius: 6px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+    }
+
+    .qty-count {
+      font-weight: 800;
+      font-size: 0.9rem;
+      min-width: 20px;
+      text-align: center;
+    }
+
+    .cart-summary {
+      background: #1a1e24;
+      padding: 14px 18px;
+      border-radius: 12px;
+      border: 1px solid var(--border-dark);
+      margin-bottom: 20px;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 6px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .summary-row.total {
+      border-top: 1px solid var(--border-dark);
+      padding-top: 10px;
+      margin-top: 8px;
+      color: #fff;
+      font-weight: 900;
+      font-size: 1.15rem;
+    }
+
+    .checkout-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #cbd5e1;
+    }
+
+    .form-control {
+      background: #0f1114;
+      border: 1px solid var(--border-dark);
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .form-control:focus {
+      border-color: var(--primary-red);
+    }
+
+    .branch-readonly-badge {
+      background: #1b1e24;
+      border: 1px solid var(--border-dark);
+      padding: 10px 14px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      color: #f1f5f9;
+    }
+
+    .branch-readonly-badge i {
+      color: var(--primary-red);
+    }
+
+    .submit-order-btn {
+      background: var(--whatsapp-green);
+      color: #fff;
+      border: none;
+      padding: 13px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 10px;
+      transition: opacity 0.2s;
+    }
+
+    .submit-order-btn:hover {
+      opacity: 0.9;
+    }
+
+    /* Empty Cart State */
+    .empty-cart-state {
+      text-align: center;
+      padding: 40px 10px;
+      color: var(--text-muted);
+    }
+
+    .empty-cart-state i {
+      font-size: 3rem;
+      color: #313741;
+      margin-bottom: 12px;
+    }
+
+    /* Footer */
+    footer {
+      background: #08090a;
+      border-top: 1px solid var(--border-dark);
+      padding: 30px 20px;
+      text-align: center;
+      margin-top: auto;
+    }
+
+    .footer-brand {
+      font-weight: 900;
+      font-size: 1.2rem;
+      margin-bottom: 6px;
+    }
+
+    .footer-phones {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin: 14px 0;
+      flex-wrap: wrap;
+    }
+
+    .phone-tag {
+      background: #15171b;
+      border: 1px solid var(--border-dark);
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      color: #e2e8f0;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .phone-tag i {
+      color: var(--whatsapp-green);
+    }
+
+    .footer-copy {
+      font-size: 0.75rem;
+      color: #64748b;
+      margin-top: 10px;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-100px);
+      background: rgba(229, 9, 20, 0.95);
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 30px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      z-index: 2000;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.6);
+      transition: transform 0.3s ease, opacity 0.3s ease;
+      opacity: 0;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Sticky Navigation -->
+  <header>
+    <div class="brand-group">
+      <div class="flame-icon">
+        <i class="fa-solid fa-fire-flame-curved"></i>
+      </div>
+      <div class="brand-text">
+        <h1>بخاري</h1>
+        <span>BUKHARA SHAWARMA</span>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <div class="branch-pill">
+        <i class="fa-solid fa-location-dot"></i>
+        <span>فرع مدينة نصر</span>
+      </div>
+      <button class="cart-btn-header" onclick="openCartModal()">
+        <i class="fa-solid fa-bag-shopping"></i>
+        <span class="cart-badge" id="cartBadgeHeader">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero Banner with Restaurant Identity -->
+  <section class="hero">
+    <div class="hero-tag">🔥 الطعم يختلف - عيش تجربة مميزة</div>
+    <h2>من طريق الحرير إلي شوارع القاهرة</h2>
+    <p class="slogan">أصالة الشاورما التركية والسورية والأوزبكية بأعلى معايير الجودة</p>
+    
+    <div class="branch-highlight">
+      <i class="fa-solid fa-store"></i>
+      <span>فرعنا الوحيد: القاهرة - مدينة نصر (Cairo - Naser City)</span>
+    </div>
+  </section>
+
+  <!-- Features Strip -->
+  <div class="features-strip">
+    <span><i class="fa-solid fa-leaf"></i> خامات طازجة يومياً</span>
+    <span><i class="fa-solid fa-drumstick-bite"></i> لحوم ودواجن بريميوم</span>
+    <span><i class="fa-solid fa-fire"></i> صوصات بخاري الحصرية</span>
+    <span><i class="fa-solid fa-motorcycle"></i> توصيل سريع لمدينة نصر</span>
+  </div>
+
+  <!-- Category Quick Bar -->
+  <div class="category-nav">
+    <button class="cat-btn active" onclick="filterCategory('all', this)"><i class="fa-solid fa-utensils"></i> الكل</button>
+    <button class="cat-btn" onclick="filterCategory('syrian', this)"><i class="fa-solid fa-scroll"></i> ساندوتشات سوري</button>
+    <button class="cat-btn" onclick="filterCategory('turkish', this)"><i class="fa-solid fa-bread-slice"></i> ساندوتشات تركي</button>
+    <button class="cat-btn" onclick="filterCategory('uzbek', this)"><i class="fa-solid fa-crown"></i> شاورما أوزبيكي</button>
+    <button class="cat-btn" onclick="filterCategory('appetizers', this)"><i class="fa-solid fa-cookie"></i> المقبلات والسمبوسك</button>
+    <button class="cat-btn" onclick="filterCategory('extras', this)"><i class="fa-solid fa-pepper-hot"></i> الإضافات والصوصات</button>
+  </div>
+
+  <!-- Content Container -->
+  <main class="container">
+    
+    <!-- Syrian Section -->
+    <div class="menu-section" data-section="syrian">
+      <h2 class="section-title"><i class="fa-solid fa-scroll"></i> الأصناف السوري (Syrian Wraps)</h2>
+      <div class="products-grid" id="syrianGrid"></div>
+    </div>
+
+    <!-- Turkish Section -->
+    <div class="menu-section" data-section="turkish">
+      <h2 class="section-title"><i class="fa-solid fa-bread-slice"></i> الأصناف التركي (Turkish Bread)</h2>
+      <div class="products-grid" id="turkishGrid"></div>
+    </div>
+
+    <!-- Uzbek Special Section -->
+    <div class="menu-section" data-section="uzbek">
+      <h2 class="section-title"><i class="fa-solid fa-crown"></i> صنف بخاري المميز (Uzbek Signature)</h2>
+      <div class="products-grid" id="uzbekGrid"></div>
+    </div>
+
+    <!-- Appetizers Section -->
+    <div class="menu-section" data-section="appetizers">
+      <h2 class="section-title"><i class="fa-solid fa-cookie"></i> المقبلات (Appetizers)</h2>
+      <div class="products-grid" id="appetizersGrid"></div>
+    </div>
+
+    <!-- Extras Section -->
+    <div class="menu-section" data-section="extras">
+      <h2 class="section-title"><i class="fa-solid fa-plus-circle"></i> الإضافات والصوصات (Add-ons & Sauces)</h2>
+      <div class="extras-grid" id="extrasGrid"></div>
+    </div>
+
+  </main>
+
+  <!-- Sticky Bottom Cart Bar -->
+  <div class="floating-cart-bar" id="floatingCartBar" style="display: none;">
+    <div class="floating-cart-info">
+      <span class="floating-cart-count" id="cartCountSummary">0 عناصر في السلة</span>
+      <span class="floating-cart-total" id="cartTotalSummary">0 ج.م</span>
+    </div>
+    <button class="floating-cart-btn" onclick="openCartModal()">
+      <span>عرض الطلب وإتمام الشراء</span>
+      <i class="fa-solid fa-arrow-left"></i>
+    </button>
+  </div>
+
+  <!-- Cart & Checkout Modal -->
+  <div class="modal-overlay" id="cartModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-bag-shopping" style="color: var(--primary-red);"></i> سلة طلبات بخاري</h3>
+        <button class="modal-close" onclick="closeCartModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        
+        <div id="cartItemsContainer" class="cart-items-list">
+          <!-- Injected via JS -->
+        </div>
+
+        <div id="cartSummaryBox" class="cart-summary" style="display: none;">
+          <div class="summary-row">
+            <span>مجموع الأصناف:</span>
+            <span id="subtotalVal">0 ج.م</span>
+          </div>
+          <div class="summary-row">
+            <span>الفرع:</span>
+            <span>مدينة نصر (Cairo)</span>
+          </div>
+          <div class="summary-row total">
+            <span>المجموع الكلي:</span>
+            <span id="grandTotalVal">0 ج.م</span>
+          </div>
+        </div>
+
+        <!-- Checkout Form -->
+        <form id="orderForm" class="checkout-form" onsubmit="handleOrderSubmit(event)">
+          <div class="form-group">
+            <label><i class="fa-solid fa-location-dot" style="color:var(--primary-red);"></i> الفرع المتاح</label>
+            <div class="branch-readonly-badge">
+              <i class="fa-solid fa-check-circle"></i>
+              <span>فرع مدينة نصر الوحيد (Nasr City Branch)</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="custName">اسم العميل بالكامل *</label>
+            <input type="text" id="custName" class="form-control" placeholder="مثال: أحمد محمد" required>
+          </div>
+
+          <div class="form-group">
+            <label for="custPhone">رقم الهاتف / واتساب *</label>
+            <input type="tel" id="custPhone" class="form-control" placeholder="مثال: 01115694699" required>
+          </div>
+
+          <div class="form-group">
+            <label for="orderType">طريقة الاستلام *</label>
+            <select id="orderType" class="form-control" onchange="toggleAddressField(this.value)">
+              <option value="delivery">توصيل دليفري (مدينة نصر والمناطق المجاورة)</option>
+              <option value="takeaway">استلام من المطعم (تيك واي)</option>
+            </select>
+          </div>
+
+          <div class="form-group" id="addressGroup">
+            <label for="custAddress">عنوان التوصيل بالتفصيل *</label>
+            <textarea id="custAddress" class="form-control" rows="2" placeholder="المنطقة، اسم الشارع، رقم العمارة، الشقة"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="orderNotes">ملاحظات إضافية على الطلب</label>
+            <input type="text" id="orderNotes" class="form-control" placeholder="بدون مخلل، صوص زيادة...">
+          </div>
+
+          <button type="submit" class="submit-order-btn">
+            <i class="fa-brands fa-whatsapp"></i>
+            <span>تأكيد وإرسال الطلب عبر الواتساب</span>
+          </button>
+        </form>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toastMessage">
+    <i class="fa-solid fa-circle-check"></i>
+    <span id="toastText">تمت إضافة الصنف إلى السلة!</span>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-brand">مطعم بخاري | BUKHARA SHAWARMA</div>
+    <p style="color: var(--text-muted); font-size: 0.85rem;">أشهى أنواع الشاورما التركية والسورية والأوزبكية</p>
+    
+    <div class="footer-phones">
+      <a href="tel:01115694699" class="phone-tag">
+        <i class="fa-solid fa-phone"></i> 01115694699
+      </a>
+      <a href="tel:01227974684" class="phone-tag">
+        <i class="fa-solid fa-phone"></i> 01227974684
+      </a>
+      <a href="https://wa.me/201115694699" target="_blank" class="phone-tag">
+        <i class="fa-brands fa-whatsapp"></i> خدمة الواتساب
+      </a>
+    </div>
+
+    <div class="footer-copy">
+      جميع الحقوق محفوظة &copy; مطعم بخاري - فرع مدينة نصر 2026
+    </div>
+  </footer>
+
+  <!-- Menu Data & Logic -->
+  <script>
+    const menuData = {
+      syrian: [
+        {
+          id: 'syrian_shawarma',
+          name: 'شاورما سوري',
+          desc: 'شاورما على الطريقة السورية الأصيلة بالخبز السوري المميز وصوص الثومية الخاص',
+          image: 'assets/images/shawarma_syrian.jpg',
+          sizes: [
+            { name: 'S صغير', price: 60 },
+            { name: 'M وسط', price: 80 },
+            { name: 'L كبير', price: 100 },
+            { name: 'XL سوبر', price: 150 }
+          ]
+        },
+        {
+          id: 'syrian_kebda',
+          name: 'كبدة سوري',
+          desc: 'كبدة متبلة ومطهوة بخلطة بخاري الخاصة مع الخضار الطازج في خبز سوري',
+          image: 'assets/images/kebda_syrian.jpg',
+          sizes: [
+            { name: 'M وسط', price: 60 },
+            { name: 'L كبير', price: 80 }
+          ]
+        },
+        {
+          id: 'syrian_kofta',
+          name: 'كفتة سوري',
+          desc: 'كفتة مشوية على الفحم بأعلى جودة لحوم مع صوصات وتوابل بخاري',
+          image: 'assets/images/kofta_syrian.jpg',
+          sizes: [
+            { name: 'M وسط', price: 80 },
+            { name: 'L كبير', price: 100 }
+          ]
+        },
+        {
+          id: 'syrian_potatoes',
+          name: 'بطاطس سوري',
+          desc: 'بطاطس مقرمشة ذهبية مع صوص الثومية والكاتشب ومخلل الخيار السوري',
+          image: 'assets/images/potatoes_syrian.jpg',
+          sizes: [
+            { name: 'M وسط', price: 50 },
+            { name: 'L كبير', price: 70 }
+          ]
+        }
+      ],
+      turkish: [
+        {
+          id: 'turkish_shawarma',
+          name: 'شاورما تركي',
+          desc: 'دونر شاورما بالخبز التركي المقرمش الطازج وتتبيلة طريق الحرير الشهيرة',
+          image: 'assets/images/shawarma_turkish.jpg',
+          sizes: [
+            { name: 'M وسط', price: 90 },
+            { name: 'L كبير', price: 120 }
+          ]
+        },
+        {
+          id: 'turkish_kebda',
+          name: 'كبدة تركي',
+          desc: 'كبدة شهية محضرة على النمط التركي بالخبز التركي المقرمش',
+          image: 'assets/images/kebda_turkish.jpg',
+          sizes: [
+            { name: 'M وسط', price: 80 },
+            { name: 'L كبير', price: 100 }
+          ]
+        },
+        {
+          id: 'turkish_kofta',
+          name: 'كفتة تركي',
+          desc: 'ساندوتش كفتة تركي مشوية مع خضروات مشكلة وصوص الزعيم الخاص',
+          image: 'assets/images/kofta_turkish.jpg',
+          sizes: [
+            { name: 'M وسط', price: 80 },
+            { name: 'L كبير', price: 100 }
+          ]
+        }
+      ],
+      uzbek: [
+        {
+          id: 'uzbek_shawarma',
+          name: 'شاورما أوزبيكي (خبز بخاري المميز)',
+          desc: 'ساندوتش شاورما أوزبيكي بخبز التندور الدائري المحمص، صوصات بخاري الحصرية ومذاق طريق الحرير',
+          image: 'assets/images/shawarma_uzbek.jpg',
+          sizes: [
+            { name: 'M وسط', price: 100 },
+            { name: 'L كبير', price: 150 }
+          ]
+        }
+      ],
+      appetizers: [
+        {
+          id: 'sambousek',
+          name: 'سمبوسك مقرمشة',
+          desc: 'حبات سمبوسك ذهبية بحشوات شهية ومقرمشة ومتبلة بعناية',
+          image: 'assets/images/sambousek.jpg',
+          sizes: [
+            { name: '3 قطع', price: 50 },
+            { name: '6 قطع', price: 90 }
+          ]
+        }
+      ],
+      extras: [
+        { id: 'ext_fries', name: 'بطاطس مقلية فارم فرايتس', price: 35 },
+        { id: 'ext_white_sauce', name: 'صوص أبيض (تومية بخاري المميزة)', price: 10 },
+        { id: 'ext_red_sauce', name: 'صوص أحمر حار حكاية', price: 10 },
+        { id: 'ext_mozzarella', name: 'إضافة جبنة موتزاريلا ذائبة', price: 10 }
+      ]
+    };
+
+    // State
+    let cart = [];
+    let selectedSizes = {};
+
+    // Initialize Menu Cards
+    function renderSection(items, containerId, categoryLabel) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = items.map(item => {
+        const defaultSize = item.sizes[0];
+        if (!selectedSizes[item.id]) {
+          selectedSizes[item.id] = defaultSize;
+        }
+
+        const sizeButtons = item.sizes.map((s, idx) => `
+          <div class="size-option ${idx === 0 ? 'selected' : ''}" 
+               onclick="selectSize('${item.id}', '${s.name}', ${s.price}, this)">
+            <span class="size-name">${s.name}</span>
+            <span class="size-price">${s.price} ج.م</span>
+          </div>
+        `).join('');
+
+        return `
+          <div class="product-card" data-item-id="${item.id}">
+            <div class="card-top">
+              <div class="card-img-wrap">
+                <img src="${item.image}" alt="${item.name}" loading="lazy">
+              </div>
+              <div class="card-details">
+                <span class="card-category-badge">${categoryLabel}</span>
+                <h3>${item.name}</h3>
+                <p>${item.desc}</p>
+              </div>
+            </div>
+            <div class="card-actions">
+              <div class="size-selector">
+                ${sizeButtons}
+              </div>
+              <button class="add-to-cart-btn" onclick="addToCart('${item.id}', '${item.name}', '${item.image}')">
+                <i class="fa-solid fa-plus"></i>
+                <span>أضف للسلة</span>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderExtras() {
+      const container = document.getElementById('extrasGrid');
+      container.innerHTML = menuData.extras.map(item => `
+        <div class="extra-card">
+          <div class="extra-info">
+            <h4>${item.name}</h4>
+            <span>${item.price} ج.م</span>
+          </div>
+          <button class="extra-add-btn" onclick="addExtraToCart('${item.id}', '${item.name}', ${item.price})">
+            <i class="fa-solid fa-plus"></i>
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function selectSize(itemId, sizeName, price, element) {
+      selectedSizes[itemId] = { name: sizeName, price: price };
+      const parent = element.parentElement;
+      parent.querySelectorAll('.size-option').forEach(el => el.classList.remove('selected'));
+      element.classList.add('selected');
+    }
+
+    function addToCart(itemId, itemName, itemImage) {
+      const size = selectedSizes[itemId];
+      const cartItemId = `${itemId}_${size.name}`;
+      
+      const existing = cart.find(i => i.cartItemId === cartItemId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({
+          cartItemId: cartItemId,
+          id: itemId,
+          name: itemName,
+          sizeName: size.name,
+          price: size.price,
+          qty: 1
+        });
+      }
+
+      updateCartUI();
+      showToast(`تمت إضافة "${itemName} (${size.name})" إلى السلة`);
+    }
+
+    function addExtraToCart(id, name, price) {
+      const cartItemId = `extra_${id}`;
+      const existing = cart.find(i => i.cartItemId === cartItemId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({
+          cartItemId: cartItemId,
+          id: id,
+          name: name,
+          sizeName: 'إضافة',
+          price: price,
+          qty: 1
+        });
+      }
+      updateCartUI();
+      showToast(`تمت إضافة "${name}" إلى السلة`);
+    }
+
+    function updateCartUI() {
+      const totalCount = cart.reduce((sum, i) => sum + i.qty, 0);
+      const totalPrice = cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
+
+      // Header Badge
+      document.getElementById('cartBadgeHeader').innerText = totalCount;
+
+      // Sticky Bottom Bar
+      const floatingBar = document.getElementById('floatingCartBar');
+      if (totalCount > 0) {
+        floatingBar.style.display = 'flex';
+        document.getElementById('cartCountSummary').innerText = `${totalCount} عناصر في السلة`;
+        document.getElementById('cartTotalSummary').innerText = `${totalPrice} ج.م`;
+      } else {
+        floatingBar.style.display = 'none';
+      }
+
+      // Render items inside modal
+      renderCartModalBody(totalCount, totalPrice);
+    }
+
+    function renderCartModalBody(totalCount, totalPrice) {
+      const container = document.getElementById('cartItemsContainer');
+      const summaryBox = document.getElementById('cartSummaryBox');
+      const orderForm = document.getElementById('orderForm');
+
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="empty-cart-state">
+            <i class="fa-solid fa-basket-shopping"></i>
+            <p>سلتك فارغة حالياً. تصفح القائمة واختر وجباتك المفضلة!</p>
+          </div>
+        `;
+        summaryBox.style.display = 'none';
+        orderForm.style.display = 'none';
+      } else {
+        container.innerHTML = cart.map(item => `
+          <div class="cart-item">
+            <div>
+              <div class="cart-item-name">${item.name}</div>
+              <div class="cart-item-meta">${item.sizeName} • ${item.price} ج.م للواحد</div>
+            </div>
+            <div class="cart-item-actions">
+              <button class="qty-btn" onclick="changeQty('${item.cartItemId}', -1)">-</button>
+              <span class="qty-count">${item.qty}</span>
+              <button class="qty-btn" onclick="changeQty('${item.cartItemId}', 1)">+</button>
+              <span style="font-weight:800; min-width:60px; text-align:left; margin-right:8px; color:var(--primary-red);">${item.price * item.qty} ج.م</span>
+            </div>
+          </div>
+        `).join('');
+
+        summaryBox.style.display = 'block';
+        orderForm.style.display = 'flex';
+        document.getElementById('subtotalVal').innerText = `${totalPrice} ج.م`;
+        document.getElementById('grandTotalVal').innerText = `${totalPrice} ج.م`;
+      }
+    }
+
+    function changeQty(cartItemId, delta) {
+      const item = cart.find(i => i.cartItemId === cartItemId);
+      if (item) {
+        item.qty += delta;
+        if (item.qty <= 0) {
+          cart = cart.filter(i => i.cartItemId !== cartItemId);
+        }
+      }
+      updateCartUI();
+    }
+
+    function openCartModal() {
+      document.getElementById('cartModal').classList.add('active');
+    }
+
+    function closeCartModal() {
+      document.getElementById('cartModal').classList.remove('active');
+    }
+
+    function toggleAddressField(val) {
+      const group = document.getElementById('addressGroup');
+      const input = document.getElementById('custAddress');
+      if (val === 'takeaway') {
+        group.style.display = 'none';
+        input.removeAttribute('required');
+      } else {
+        group.style.display = 'flex';
+        input.setAttribute('required', 'true');
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toastMessage');
+      document.getElementById('toastText').innerText = msg;
+      toast.classList.add('show');
+      setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2500);
+    }
+
+    function filterCategory(cat, btn) {
+      document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      const sections = document.querySelectorAll('.menu-section');
+      if (cat === 'all') {
+        sections.forEach(s => s.style.display = 'block');
+      } else {
+        sections.forEach(s => {
+          if (s.getAttribute('data-section') === cat) {
+            s.style.display = 'block';
+          } else {
+            s.style.display = 'none';
+          }
+        });
+      }
+    }
+
+    function handleOrderSubmit(e) {
+      e.preventDefault();
+      if (cart.length === 0) return;
+
+      const name = document.getElementById('custName').value.trim();
+      const phone = document.getElementById('custPhone').value.trim();
+      const orderType = document.getElementById('orderType').value;
+      const orderTypeArabic = orderType === 'delivery' ? 'توصيل دليفري (مدينة نصر)' : 'استلام من الفرع (تيك واي)';
+      const address = document.getElementById('custAddress').value.trim();
+      const notes = document.getElementById('orderNotes').value.trim();
+
+      const totalPrice = cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
+
+      // Build WhatsApp Message
+      let itemsListText = cart.map(i => `▪️ ${i.name} (${i.sizeName}) × ${i.qty} = ${i.price * i.qty} ج.م`).join('\n');
+
+      let message = `*طلب جديد من موقع مطعم بخاري 🌯🔥*\n` +
+                    `--------------------------------\n` +
+                    `*الاسم:* ${name}\n` +
+                    `*الهاتف:* ${phone}\n` +
+                    `*الفرع:* فرع مدينة نصر الوحيد\n` +
+                    `*طريقة الاستلام:* ${orderTypeArabic}\n`;
+
+      if (orderType === 'delivery' && address) {
+        message += `*العنوان:* ${address}\n`;
+      }
+
+      if (notes) {
+        message += `*ملاحظات:* ${notes}\n`;
+      }
+
+      message += `--------------------------------\n` +
+                 `*تفاصيل الطلب:*\n${itemsListText}\n` +
+                 `--------------------------------\n` +
+                 `*المجموع الكلي:* ${totalPrice} ج.م\n` +
+                 `شكراً لاختياركم مطعم بخاري!`;
+
+      // Official WhatsApp Number from the menu (01115694699)
+      const restaurantWhatsApp = '201115694699';
+      const encodedMsg = encodeURIComponent(message);
+      const waUrl = `https://api.whatsapp.com/send?phone=${restaurantWhatsApp}&text=${encodedMsg}`;
+
+      window.open(waUrl, '_blank');
+    }
+
+    // Modal click out to close
+    document.getElementById('cartModal').addEventListener('click', (e) => {
+      if (e.target.id === 'cartModal') {
+        closeCartModal();
+      }
+    });
+
+    // Initial Load
+    renderSection(menuData.syrian, 'syrianGrid', 'سوري');
+    renderSection(menuData.turkish, 'turkishGrid', 'تركي');
+    renderSection(menuData.uzbek, 'uzbekGrid', 'أوزبيكي مميز');
+    renderSection(menuData.appetizers, 'appetizersGrid', 'مقبلات');
+    renderExtras();
+  </script>
+</body>
+</html>
