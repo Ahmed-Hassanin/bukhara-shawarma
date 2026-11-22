@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>بخاري شاورما | BUKHARA SHAWARMA</title>
+  <title>بخاري شاورما | BUKHARA SHAWARMA | БУХАРА ШАУРМА</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Oswald:wght@600;700&family=Montserrat:wght@500;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   
   <style>
@@ -28,7 +28,7 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: 'Cairo', sans-serif;
+      font-family: 'Cairo', 'Montserrat', sans-serif;
       -webkit-tap-highlight-color: transparent;
     }
 
@@ -49,16 +49,17 @@
       background: rgba(12, 13, 14, 0.94);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border-dark);
-      padding: 12px 18px;
+      padding: 10px 16px;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 10px;
     }
 
     .brand-group {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
     }
 
     .flame-icon {
@@ -72,10 +73,11 @@
       color: #fff;
       font-size: 1.25rem;
       box-shadow: 0 4px 15px rgba(229, 9, 20, 0.45);
+      flex-shrink: 0;
     }
 
     .brand-text h1 {
-      font-size: 1.35rem;
+      font-size: 1.25rem;
       font-weight: 900;
       letter-spacing: 0.5px;
       line-height: 1.1;
@@ -83,29 +85,61 @@
     }
 
     .brand-text span {
-      font-size: 0.75rem;
+      font-size: 0.7rem;
       font-weight: 700;
       color: var(--primary-red);
       font-family: 'Oswald', sans-serif;
-      letter-spacing: 1.5px;
+      letter-spacing: 1.2px;
     }
 
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
+    }
+
+    /* Language Switcher */
+    .lang-switcher {
+      display: flex;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border-dark);
+      border-radius: 20px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .lang-btn {
+      background: none;
+      border: none;
+      color: #cbd5e1;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 16px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .lang-btn.active {
+      background: var(--primary-red);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(229, 9, 20, 0.4);
     }
 
     .branch-pill {
       background: rgba(255, 255, 255, 0.05);
       border: 1px solid var(--border-dark);
-      padding: 6px 12px;
+      padding: 6px 10px;
       border-radius: 20px;
-      font-size: 0.8rem;
+      font-size: 0.75rem;
       display: flex;
       align-items: center;
       gap: 6px;
       color: #e2e8f0;
+      white-space: nowrap;
     }
 
     .branch-pill i {
@@ -116,13 +150,13 @@
       background: var(--primary-red);
       color: white;
       border: none;
-      padding: 7px 14px;
+      padding: 6px 12px;
       border-radius: 22px;
       font-weight: 700;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       cursor: pointer;
       transition: all 0.2s ease;
       box-shadow: 0 4px 14px rgba(229, 9, 20, 0.35);
@@ -164,7 +198,7 @@
     }
 
     .hero h2 {
-      font-size: 1.8rem;
+      font-size: 1.75rem;
       font-weight: 900;
       color: #ffffff;
       margin-bottom: 6px;
@@ -218,7 +252,7 @@
     /* Category Navigation */
     .category-nav {
       position: sticky;
-      top: 63px;
+      top: 61px;
       z-index: 90;
       background: var(--bg-main);
       padding: 12px 16px;
@@ -241,7 +275,7 @@
       color: var(--text-muted);
       border: 1px solid var(--border-dark);
       font-weight: 700;
-      font-size: 0.88rem;
+      font-size: 0.85rem;
       cursor: pointer;
       transition: all 0.2s ease;
       display: flex;
@@ -265,15 +299,15 @@
     }
 
     .section-title {
-      font-size: 1.3rem;
+      font-size: 1.25rem;
       font-weight: 800;
       margin-bottom: 16px;
       display: flex;
       align-items: center;
       gap: 10px;
       color: #fff;
-      border-right: 4px solid var(--primary-red);
-      padding-right: 10px;
+      border-inline-start: 4px solid var(--primary-red);
+      padding-inline-start: 10px;
     }
 
     /* Product Grid */
@@ -341,14 +375,14 @@
     }
 
     .card-details h3 {
-      font-size: 1.1rem;
+      font-size: 1.05rem;
       font-weight: 800;
       color: #ffffff;
       margin-bottom: 6px;
     }
 
     .card-details p {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--text-muted);
       line-height: 1.35;
     }
@@ -437,7 +471,7 @@
     }
 
     .extra-info h4 {
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       font-weight: 700;
     }
 
@@ -507,7 +541,7 @@
       padding: 11px 22px;
       border-radius: 28px;
       font-weight: 800;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       cursor: pointer;
       display: flex;
       align-items: center;
@@ -565,7 +599,7 @@
     }
 
     .modal-header h3 {
-      font-size: 1.2rem;
+      font-size: 1.15rem;
       font-weight: 800;
       display: flex;
       align-items: center;
@@ -707,7 +741,7 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      font-size: 0.88rem;
+      font-size: 0.85rem;
       color: #f1f5f9;
     }
 
@@ -820,6 +854,16 @@
       transform: translateX(-50%) translateY(0);
       opacity: 1;
     }
+
+    /* Responsive adjustments */
+    @media (max-width: 600px) {
+      .brand-text span {
+        display: none;
+      }
+      .branch-pill span {
+        display: none;
+      }
+    }
   </style>
 </head>
 <body>
@@ -831,15 +875,22 @@
         <i class="fa-solid fa-fire-flame-curved"></i>
       </div>
       <div class="brand-text">
-        <h1>بخاري</h1>
-        <span>BUKHARA SHAWARMA</span>
+        <h1 id="brandName">بخاري</h1>
+        <span id="brandSub">BUKHARA SHAWARMA</span>
       </div>
     </div>
 
     <div class="header-actions">
+      <!-- 3-Language Selector -->
+      <div class="lang-switcher">
+        <button class="lang-btn active" onclick="setLanguage('ar')" id="btnLangAr">عربي</button>
+        <button class="lang-btn" onclick="setLanguage('en')" id="btnLangEn">EN</button>
+        <button class="lang-btn" onclick="setLanguage('ru')" id="btnLangRu">RU</button>
+      </div>
+
       <div class="branch-pill">
         <i class="fa-solid fa-location-dot"></i>
-        <span>فرع مدينة نصر</span>
+        <span id="headerBranch">فرع مدينة نصر</span>
       </div>
       <button class="cart-btn-header" onclick="openCartModal()">
         <i class="fa-solid fa-bag-shopping"></i>
@@ -850,32 +901,32 @@
 
   <!-- Hero Banner with Restaurant Identity -->
   <section class="hero">
-    <div class="hero-tag">🔥 الطعم يختلف - عيش تجربة مميزة</div>
-    <h2>من طريق الحرير إلي شوارع القاهرة</h2>
-    <p class="slogan">أصالة الشاورما التركية والسورية والأوزبكية بأعلى معايير الجودة</p>
+    <div class="hero-tag" id="heroTag">🔥 الطعم يختلف - عيش تجربة مميزة</div>
+    <h2 id="heroHeading">من طريق الحرير إلي شوارع القاهرة</h2>
+    <p class="slogan" id="heroSlogan">أصالة الشاورما التركية والسورية والأوزبكية بأعلى معايير الجودة</p>
     
     <div class="branch-highlight">
       <i class="fa-solid fa-store"></i>
-      <span>فرعنا الوحيد: القاهرة - مدينة نصر (Cairo - Naser City)</span>
+      <span id="heroBranchText">فرعنا الوحيد: القاهرة - مدينة نصر (Cairo - Nasr City)</span>
     </div>
   </section>
 
   <!-- Features Strip -->
   <div class="features-strip">
-    <span><i class="fa-solid fa-leaf"></i> خامات طازجة يومياً</span>
-    <span><i class="fa-solid fa-drumstick-bite"></i> لحوم ودواجن بريميوم</span>
-    <span><i class="fa-solid fa-fire"></i> صوصات بخاري الحصرية</span>
-    <span><i class="fa-solid fa-motorcycle"></i> توصيل سريع لمدينة نصر</span>
+    <span id="feat1"><i class="fa-solid fa-leaf"></i> خامات طازجة يومياً</span>
+    <span id="feat2"><i class="fa-solid fa-drumstick-bite"></i> لحوم ودواجن بريميوم</span>
+    <span id="feat3"><i class="fa-solid fa-fire"></i> صصوصات بخاري الحصرية</span>
+    <span id="feat4"><i class="fa-solid fa-motorcycle"></i> توصيل سريع لمدينة نصر</span>
   </div>
 
   <!-- Category Quick Bar -->
   <div class="category-nav">
-    <button class="cat-btn active" onclick="filterCategory('all', this)"><i class="fa-solid fa-utensils"></i> الكل</button>
-    <button class="cat-btn" onclick="filterCategory('syrian', this)"><i class="fa-solid fa-scroll"></i> ساندوتشات سوري</button>
-    <button class="cat-btn" onclick="filterCategory('turkish', this)"><i class="fa-solid fa-bread-slice"></i> ساندوتشات تركي</button>
-    <button class="cat-btn" onclick="filterCategory('uzbek', this)"><i class="fa-solid fa-crown"></i> شاورما أوزبيكي</button>
-    <button class="cat-btn" onclick="filterCategory('appetizers', this)"><i class="fa-solid fa-cookie"></i> المقبلات والسمبوسك</button>
-    <button class="cat-btn" onclick="filterCategory('extras', this)"><i class="fa-solid fa-pepper-hot"></i> الإضافات والصوصات</button>
+    <button class="cat-btn active" onclick="filterCategory('all', this)" id="catBtnAll"><i class="fa-solid fa-utensils"></i> <span>الكل</span></button>
+    <button class="cat-btn" onclick="filterCategory('syrian', this)" id="catBtnSyrian"><i class="fa-solid fa-scroll"></i> <span>ساندوتشات سوري</span></button>
+    <button class="cat-btn" onclick="filterCategory('turkish', this)" id="catBtnTurkish"><i class="fa-solid fa-bread-slice"></i> <span>ساندوتشات تركي</span></button>
+    <button class="cat-btn" onclick="filterCategory('uzbek', this)" id="catBtnUzbek"><i class="fa-solid fa-crown"></i> <span>شاورما أوزبيكي</span></button>
+    <button class="cat-btn" onclick="filterCategory('appetizers', this)" id="catBtnApp"><i class="fa-solid fa-cookie"></i> <span>المقبلات والسمبوسك</span></button>
+    <button class="cat-btn" onclick="filterCategory('extras', this)" id="catBtnExtras"><i class="fa-solid fa-pepper-hot"></i> <span>الإضافات والصوصات</span></button>
   </div>
 
   <!-- Content Container -->
@@ -883,31 +934,31 @@
     
     <!-- Syrian Section -->
     <div class="menu-section" data-section="syrian">
-      <h2 class="section-title"><i class="fa-solid fa-scroll"></i> الأصناف السوري (Syrian Wraps)</h2>
+      <h2 class="section-title" id="secTitleSyrian"><i class="fa-solid fa-scroll"></i> الأصناف السوري (Syrian Wraps)</h2>
       <div class="products-grid" id="syrianGrid"></div>
     </div>
 
     <!-- Turkish Section -->
     <div class="menu-section" data-section="turkish">
-      <h2 class="section-title"><i class="fa-solid fa-bread-slice"></i> الأصناف التركي (Turkish Bread)</h2>
+      <h2 class="section-title" id="secTitleTurkish"><i class="fa-solid fa-bread-slice"></i> الأصناف التركي (Turkish Bread)</h2>
       <div class="products-grid" id="turkishGrid"></div>
     </div>
 
     <!-- Uzbek Special Section -->
     <div class="menu-section" data-section="uzbek">
-      <h2 class="section-title"><i class="fa-solid fa-crown"></i> صنف بخاري المميز (Uzbek Signature)</h2>
+      <h2 class="section-title" id="secTitleUzbek"><i class="fa-solid fa-crown"></i> صنف بخاري المميز (Uzbek Signature)</h2>
       <div class="products-grid" id="uzbekGrid"></div>
     </div>
 
     <!-- Appetizers Section -->
     <div class="menu-section" data-section="appetizers">
-      <h2 class="section-title"><i class="fa-solid fa-cookie"></i> المقبلات (Appetizers)</h2>
+      <h2 class="section-title" id="secTitleApp"><i class="fa-solid fa-cookie"></i> المقبلات (Appetizers)</h2>
       <div class="products-grid" id="appetizersGrid"></div>
     </div>
 
     <!-- Extras Section -->
     <div class="menu-section" data-section="extras">
-      <h2 class="section-title"><i class="fa-solid fa-plus-circle"></i> الإضافات والصوصات (Add-ons & Sauces)</h2>
+      <h2 class="section-title" id="secTitleExtras"><i class="fa-solid fa-plus-circle"></i> الإضافات والصوصات (Add-ons & Sauces)</h2>
       <div class="extras-grid" id="extrasGrid"></div>
     </div>
 
@@ -917,11 +968,11 @@
   <div class="floating-cart-bar" id="floatingCartBar" style="display: none;">
     <div class="floating-cart-info">
       <span class="floating-cart-count" id="cartCountSummary">0 عناصر في السلة</span>
-      <span class="floating-cart-total" id="cartTotalSummary">0 ج.م</span>
+      <span class="floating-cart-total" id="cartTotalSummary">0 EGP</span>
     </div>
     <button class="floating-cart-btn" onclick="openCartModal()">
-      <span>عرض الطلب وإتمام الشراء</span>
-      <i class="fa-solid fa-arrow-left"></i>
+      <span id="btnViewCartFloat">عرض الطلب وإتمام الشراء</span>
+      <i class="fa-solid fa-arrow-left" id="cartArrowIcon"></i>
     </button>
   </div>
 
@@ -929,7 +980,7 @@
   <div class="modal-overlay" id="cartModal">
     <div class="modal-content">
       <div class="modal-header">
-        <h3><i class="fa-solid fa-bag-shopping" style="color: var(--primary-red);"></i> سلة طلبات بخاري</h3>
+        <h3><i class="fa-solid fa-bag-shopping" style="color: var(--primary-red);"></i> <span id="cartModalHeading">سلة طلبات بخاري</span></h3>
         <button class="modal-close" onclick="closeCartModal()">&times;</button>
       </div>
       <div class="modal-body">
@@ -940,60 +991,60 @@
 
         <div id="cartSummaryBox" class="cart-summary" style="display: none;">
           <div class="summary-row">
-            <span>مجموع الأصناف:</span>
-            <span id="subtotalVal">0 ج.م</span>
+            <span id="lblSubtotal">مجموع الأصناف:</span>
+            <span id="subtotalVal">0 EGP</span>
           </div>
           <div class="summary-row">
-            <span>الفرع:</span>
-            <span>مدينة نصر (Cairo)</span>
+            <span id="lblBranch">الفرع:</span>
+            <span id="valBranch">مدينة نصر (Cairo)</span>
           </div>
           <div class="summary-row total">
-            <span>المجموع الكلي:</span>
-            <span id="grandTotalVal">0 ج.م</span>
+            <span id="lblGrandTotal">المجموع الكلي:</span>
+            <span id="grandTotalVal">0 EGP</span>
           </div>
         </div>
 
         <!-- Checkout Form -->
         <form id="orderForm" class="checkout-form" onsubmit="handleOrderSubmit(event)">
           <div class="form-group">
-            <label><i class="fa-solid fa-location-dot" style="color:var(--primary-red);"></i> الفرع المتاح</label>
+            <label><i class="fa-solid fa-location-dot" style="color:var(--primary-red);"></i> <span id="lblAvailBranch">الفرع المتاح</span></label>
             <div class="branch-readonly-badge">
               <i class="fa-solid fa-check-circle"></i>
-              <span>فرع مدينة نصر الوحيد (Nasr City Branch)</span>
+              <span id="badgeBranchText">فرع مدينة نصر الوحيد (Nasr City Branch)</span>
             </div>
           </div>
 
           <div class="form-group">
-            <label for="custName">اسم العميل بالكامل *</label>
-            <input type="text" id="custName" class="form-control" placeholder="مثال: أحمد محمد" required>
+            <label for="custName" id="lblCustName">اسم العميل بالكامل *</label>
+            <input type="text" id="custName" class="form-control" placeholder="أحمد محمد / Ahmed" required>
           </div>
 
           <div class="form-group">
-            <label for="custPhone">رقم الهاتف / واتساب *</label>
-            <input type="tel" id="custPhone" class="form-control" placeholder="مثال: 01115694699" required>
+            <label for="custPhone" id="lblCustPhone">رقم الهاتف / واتساب *</label>
+            <input type="tel" id="custPhone" class="form-control" placeholder="01115694699" required>
           </div>
 
           <div class="form-group">
-            <label for="orderType">طريقة الاستلام *</label>
+            <label for="orderType" id="lblOrderType">طريقة الاستلام *</label>
             <select id="orderType" class="form-control" onchange="toggleAddressField(this.value)">
-              <option value="delivery">توصيل دليفري (مدينة نصر والمناطق المجاورة)</option>
-              <option value="takeaway">استلام من المطعم (تيك واي)</option>
+              <option value="delivery" id="optDelivery">توصيل دليفري (مدينة نصر والمناطق المجاورة)</option>
+              <option value="takeaway" id="optTakeaway">استلام من المطعم (تيك واي)</option>
             </select>
           </div>
 
           <div class="form-group" id="addressGroup">
-            <label for="custAddress">عنوان التوصيل بالتفصيل *</label>
-            <textarea id="custAddress" class="form-control" rows="2" placeholder="المنطقة، اسم الشارع، رقم العمارة، الشقة"></textarea>
+            <label for="custAddress" id="lblCustAddress">عنوان التوصيل بالتفصيل *</label>
+            <textarea id="custAddress" class="form-control" rows="2" placeholder="المنطقة، الشارع، رقم العمارة، الشقة"></textarea>
           </div>
 
           <div class="form-group">
-            <label for="orderNotes">ملاحظات إضافية على الطلب</label>
+            <label for="orderNotes" id="lblOrderNotes">ملاحظات إضافية على الطلب</label>
             <input type="text" id="orderNotes" class="form-control" placeholder="بدون مخلل، صوص زيادة...">
           </div>
 
           <button type="submit" class="submit-order-btn">
             <i class="fa-brands fa-whatsapp"></i>
-            <span>تأكيد وإرسال الطلب عبر الواتساب</span>
+            <span id="btnSubmitWhatsapp">تأكيد وإرسال الطلب عبر الواتساب</span>
           </button>
         </form>
 
@@ -1009,8 +1060,8 @@
 
   <!-- Footer -->
   <footer>
-    <div class="footer-brand">مطعم بخاري | BUKHARA SHAWARMA</div>
-    <p style="color: var(--text-muted); font-size: 0.85rem;">أشهى أنواع الشاورما التركية والسورية والأوزبكية</p>
+    <div class="footer-brand" id="footerBrand">مطعم بخاري | BUKHARA SHAWARMA</div>
+    <p style="color: var(--text-muted); font-size: 0.85rem;" id="footerDesc">أشهى أنواع الشاورما التركية والسورية والأوزبكية</p>
     
     <div class="footer-phones">
       <a href="tel:01115694699" class="phone-tag">
@@ -1020,166 +1071,465 @@
         <i class="fa-solid fa-phone"></i> 01227974684
       </a>
       <a href="https://wa.me/201115694699" target="_blank" class="phone-tag">
-        <i class="fa-brands fa-whatsapp"></i> خدمة الواتساب
+        <i class="fa-brands fa-whatsapp"></i> WhatsApp
       </a>
     </div>
 
-    <div class="footer-copy">
+    <div class="footer-copy" id="footerCopy">
       جميع الحقوق محفوظة &copy; مطعم بخاري - فرع مدينة نصر 2026
     </div>
   </footer>
 
-  <!-- Menu Data & Logic -->
+  <!-- Multi-Language Translations & App Logic -->
   <script>
+    let currentLang = 'ar';
+
+    const translations = {
+      ar: {
+        dir: 'rtl',
+        currency: 'ج.م',
+        brandName: 'بخاري',
+        brandSub: 'BUKHARA SHAWARMA',
+        headerBranch: 'فرع مدينة نصر',
+        heroTag: '🔥 الطعم يختلف - عيش تجربة مميزة',
+        heroHeading: 'من طريق الحرير إلي شوارع القاهرة',
+        heroSlogan: 'أصالة الشاورما التركية والسورية والأوزبكية بأعلى معايير الجودة',
+        heroBranchText: 'فرعنا الوحيد: القاهرة - مدينة نصر (Cairo - Nasr City)',
+        feat1: 'خامات طازجة يومياً',
+        feat2: 'لحوم ودواجن بريميوم',
+        feat3: 'صوصات بخاري الحصرية',
+        feat4: 'توصيل سريع لمدينة نصر',
+        catAll: 'الكل',
+        catSyrian: 'ساندوتشات سوري',
+        catTurkish: 'ساندوتشات تركي',
+        catUzbek: 'شاورما أوزبيكي',
+        catApp: 'المقبلات والسمبوسك',
+        catExtras: 'الإضافات والصوصات',
+        secSyrian: 'الأصناف السوري (Syrian Wraps)',
+        secTurkish: 'الأصناف التركي (Turkish Bread)',
+        secUzbek: 'صنف بخاري المميز (Uzbek Signature)',
+        secApp: 'المقبلات (Appetizers)',
+        secExtras: 'الإضافات والصوصات (Add-ons & Sauces)',
+        btnAddToCart: 'أضف للسلة',
+        itemsInCart: 'عناصر في السلة',
+        btnViewCartFloat: 'عرض الطلب وإتمام الشراء',
+        cartModalHeading: 'سلة طلبات بخاري',
+        emptyCartMsg: 'سلتك فارغة حالياً. تصفح القائمة واختر وجباتك المفضلة!',
+        lblSubtotal: 'مجموع الأصناف:',
+        lblBranch: 'الفرع:',
+        valBranch: 'مدينة نصر (Cairo)',
+        lblGrandTotal: 'المجموع الكلي:',
+        lblAvailBranch: 'الفرع المتاح',
+        badgeBranchText: 'فرع مدينة نصر الوحيد (Nasr City Branch)',
+        lblCustName: 'اسم العميل بالكامل *',
+        phCustName: 'مثال: أحمد محمد',
+        lblCustPhone: 'رقم الهاتف / واتساب *',
+        phCustPhone: 'مثال: 01115694699',
+        lblOrderType: 'طريقة الاستلام *',
+        optDelivery: 'توصيل دليفري (مدينة نصر والمناطق المجاورة)',
+        optTakeaway: 'استلام من المطعم (تيك واي)',
+        lblCustAddress: 'عنوان التوصيل بالتفصيل *',
+        phCustAddress: 'المنطقة، اسم الشارع، رقم العمارة، الشقة',
+        lblOrderNotes: 'ملاحظات إضافية على الطلب',
+        phOrderNotes: 'بدون مخلل، صصوص زيادة...',
+        btnSubmitWhatsapp: 'تأكيد وإرسال الطلب عبر الواتساب',
+        footerDesc: 'أشهى أنواع الشاورما التركية والسورية والأوزبكية',
+        footerCopy: 'جميع الحقوق محفوظة © مطعم بخاري - فرع مدينة نصر 2026',
+        toastAdded: 'تمت إضافة الصنف إلى السلة!'
+      },
+      en: {
+        dir: 'ltr',
+        currency: 'EGP',
+        brandName: 'BUKHARA',
+        brandSub: 'SHAWARMA & DONER',
+        headerBranch: 'Nasr City Branch',
+        heroTag: '🔥 Taste A Different Story',
+        heroHeading: 'From The Silk Road To Cairo Streets',
+        heroSlogan: 'Authentic Turkish, Syrian & Uzbek Shawarma made with premium quality',
+        heroBranchText: 'Our Only Branch: Cairo - Nasr City',
+        feat1: 'Fresh Ingredients Daily',
+        feat2: 'Premium Meat & Chicken',
+        feat3: 'Signature Bukhara Sauces',
+        feat4: 'Fast Delivery in Nasr City',
+        catAll: 'All',
+        catSyrian: 'Syrian Wraps',
+        catTurkish: 'Turkish Bread',
+        catUzbek: 'Uzbek Signature',
+        catApp: 'Appetizers & Sambousek',
+        catExtras: 'Add-ons & Sauces',
+        secSyrian: 'Syrian Wraps',
+        secTurkish: 'Turkish Bread Sandwiches',
+        secUzbek: 'Uzbek Signature Shawarma',
+        secApp: 'Appetizers',
+        secExtras: 'Add-ons & Sauces',
+        btnAddToCart: 'Add to Cart',
+        itemsInCart: 'items in cart',
+        btnViewCartFloat: 'View Order & Checkout',
+        cartModalHeading: 'Bukhara Order Basket',
+        emptyCartMsg: 'Your basket is currently empty. Explore our delicious menu!',
+        lblSubtotal: 'Subtotal:',
+        lblBranch: 'Branch:',
+        valBranch: 'Nasr City (Cairo)',
+        lblGrandTotal: 'Grand Total:',
+        lblAvailBranch: 'Available Branch',
+        badgeBranchText: 'Nasr City Sole Branch',
+        lblCustName: 'Full Name *',
+        phCustName: 'e.g. John Doe',
+        lblCustPhone: 'Phone / WhatsApp *',
+        phCustPhone: 'e.g. 01115694699',
+        lblOrderType: 'Order Type *',
+        optDelivery: 'Home Delivery (Nasr City & nearby)',
+        optTakeaway: 'Takeaway (Pick up from branch)',
+        lblCustAddress: 'Detailed Delivery Address *',
+        phCustAddress: 'Area, Street name, Building No, Apartment',
+        lblOrderNotes: 'Additional Order Notes',
+        phOrderNotes: 'No pickles, extra sauce...',
+        btnSubmitWhatsapp: 'Confirm & Send Order via WhatsApp',
+        footerDesc: 'Delicious Turkish, Syrian, and Uzbek Shawarma',
+        footerCopy: 'All Rights Reserved © Bukhara Shawarma - Nasr City 2026',
+        toastAdded: 'Item added to basket!'
+      },
+      ru: {
+        dir: 'ltr',
+        currency: 'EGP',
+        brandName: 'БУХАРА',
+        brandSub: 'ШАУРМА И ДОНЕР',
+        headerBranch: 'Филиал Наср Сити',
+        heroTag: '🔥 Попробуйте особенный вкус',
+        heroHeading: 'С Шелкового пути на улицы Каира',
+        heroSlogan: 'Настоящая турецкая, сирийская и узбекская шаурма высшего качества',
+        heroBranchText: 'Наш единственный филиал: Каир - Наср Сити (Nasr City)',
+        feat1: 'Свежие продукты ежедневно',
+        feat2: 'Отборное мясо и курица',
+        feat3: 'Фирменные соусы Бухара',
+        feat4: 'Быстрая доставка по Наср Сити',
+        catAll: 'Все',
+        catSyrian: 'Сирийская в лаваше',
+        catTurkish: 'Турецкая в хлебе',
+        catUzbek: 'Узбекская фирменная',
+        catApp: 'Закуски и Самбуса',
+        catExtras: 'Добавки и Соусы',
+        secSyrian: 'Сирийская шаурма (В лаваше)',
+        secTurkish: 'Турецкая шаурма (В турецком хлебе)',
+        secUzbek: 'Фирменная узбекская шаурма',
+        secApp: 'Закуски',
+        secExtras: 'Добавки и соусы',
+        btnAddToCart: 'В корзину',
+        itemsInCart: 'товаров в корзине',
+        btnViewCartFloat: 'Оформить заказ',
+        cartModalHeading: 'Корзина заказов Бухара',
+        emptyCartMsg: 'Ваша корзина пуста. Выберите любимые блюда из меню!',
+        lblSubtotal: 'Сумма заказа:',
+        lblBranch: 'Филиал:',
+        valBranch: 'Наср Сити (Каир)',
+        lblGrandTotal: 'Итого к оплате:',
+        lblAvailBranch: 'Доступный филиал',
+        badgeBranchText: 'Единственный филиал в Наср Сити',
+        lblCustName: 'ФИО / Имя заказчика *',
+        phCustName: 'Например: Иван / Александр',
+        lblCustPhone: 'Номер телефона / WhatsApp *',
+        phCustPhone: 'Например: 01115694699',
+        lblOrderType: 'Способ получения *',
+        optDelivery: 'Доставка курьером (Наср Сити и окрестности)',
+        optTakeaway: 'Самовывоз из ресторана',
+        lblCustAddress: 'Подробный адрес доставки *',
+        phCustAddress: 'Район, улица, дом, квартира',
+        lblOrderNotes: 'Примечания к заказу',
+        phOrderNotes: 'Без солений, больше соуса...',
+        btnSubmitWhatsapp: 'Подтвердить и отправить заказ в WhatsApp',
+        footerDesc: 'Лучшая турецкая, сирийская и узбекская шаурма в Каире',
+        footerCopy: 'Все права защищены © Ресторан Бухара - Наср Сити 2026',
+        toastAdded: 'Блюдо добавлено в корзину!'
+      }
+    };
+
     const menuData = {
       syrian: [
         {
           id: 'syrian_shawarma',
-          name: 'شاورما سوري',
-          desc: 'شاورما على الطريقة السورية الأصيلة بالخبز السوري المميز وصوص الثومية الخاص',
+          names: { ar: 'شاورما سوري', en: 'Syrian Shawarma', ru: 'Сирийская шаурма' },
+          descs: { 
+            ar: 'شاورما على الطريقة السورية الأصيلة بالخبز السوري المميز وصوص الثومية الخاص', 
+            en: 'Authentic Syrian shawarma in thin flatbread with special garlic sauce', 
+            ru: 'Традиционная сирийская шаурма в тонком лаваше с фирменным чесночным соусом' 
+          },
           image: 'assets/images/shawarma_syrian.jpg',
           sizes: [
-            { name: 'S صغير', price: 60 },
-            { name: 'M وسط', price: 80 },
-            { name: 'L كبير', price: 100 },
-            { name: 'XL سوبر', price: 150 }
+            { names: { ar: 'S صغير', en: 'S Small', ru: 'S Маленькая' }, price: 60 },
+            { names: { ar: 'M وسط', en: 'M Medium', ru: 'M Средняя' }, price: 80 },
+            { names: { ar: 'L كبير', en: 'L Large', ru: 'L Большая' }, price: 100 },
+            { names: { ar: 'XL سوبر', en: 'XL Super', ru: 'XL Супер' }, price: 150 }
           ]
         },
         {
           id: 'syrian_kebda',
-          name: 'كبدة سوري',
-          desc: 'كبدة متبلة ومطهوة بخلطة بخاري الخاصة مع الخضار الطازج في خبز سوري',
+          names: { ar: 'كبدة سوري', en: 'Syrian Liver Wrap', ru: 'Печень по-сирийски' },
+          descs: { 
+            ar: 'كبدة متبلة ومطهوة بخلطة بخاري الخاصة مع الخضار الطازج في خبز سوري', 
+            en: 'Spiced liver cooked with special Bukhara mix and veggies in Syrian bread', 
+            ru: 'Пряная печень, обжаренная по рецепту Бухара со свежими овощами в лаваше' 
+          },
           image: 'assets/images/kebda_syrian.jpg',
           sizes: [
-            { name: 'M وسط', price: 60 },
-            { name: 'L كبير', price: 80 }
+            { names: { ar: 'M وسط', en: 'M Medium', ru: 'M Средняя' }, price: 60 },
+            { names: { ar: 'L كبير', en: 'L Large', ru: 'L Большая' }, price: 80 }
           ]
         },
         {
           id: 'syrian_kofta',
-          name: 'كفتة سوري',
-          desc: 'كفتة مشوية على الفحم بأعلى جودة لحوم مع صوصات وتوابل بخاري',
+          names: { ar: 'كفتة سوري', en: 'Syrian Kofta Wrap', ru: 'Люля-Кебаб по-сирийски' },
+          descs: { 
+            ar: 'كفتة مشوية على الفحم بأعلى جودة لحوم مع صوصات وتوابل بخاري', 
+            en: 'Charcoal grilled minced meat kofta with Bukhara sauces and spices', 
+            ru: 'Сочный кебаб на углях из отборного мяса с фирменными соусами Бухара' 
+          },
           image: 'assets/images/kofta_syrian.jpg',
           sizes: [
-            { name: 'M وسط', price: 80 },
-            { name: 'L كبير', price: 100 }
+            { names: { ar: 'M وسط', en: 'M Medium', ru: 'M Средняя' }, price: 80 },
+            { names: { ar: 'L كبير', en: 'L Large', ru: 'L Большая' }, price: 100 }
           ]
         },
         {
           id: 'syrian_potatoes',
-          name: 'بطاطس سوري',
-          desc: 'بطاطس مقرمشة ذهبية مع صوص الثومية والكاتشب ومخلل الخيار السوري',
+          names: { ar: 'بطاطس سوري', en: 'Syrian French Fries Wrap', ru: 'Шаурма с картофелем фри' },
+          descs: { 
+            ar: 'بطاطس مقرمشة ذهبية مع صوص الثومية والكاتشب ومخلل الخيار السوري', 
+            en: 'Crispy golden fries with garlic sauce, ketchup and Syrian pickles in wrap', 
+            ru: 'Хрустящий картофель фри с чесночным соусом, кетчупом и соленьями в лаваше' 
+          },
           image: 'assets/images/potatoes_syrian.jpg',
           sizes: [
-            { name: 'M وسط', price: 50 },
-            { name: 'L كبير', price: 70 }
+            { names: { ar: 'M وسط', en: 'M Medium', ru: 'M Средняя' }, price: 50 },
+            { names: { ar: 'L كبير', en: 'L Large', ru: 'L Большая' }, price: 70 }
           ]
         }
       ],
       turkish: [
         {
           id: 'turkish_shawarma',
-          name: 'شاورما تركي',
-          desc: 'دونر شاورما بالخبز التركي المقرمش الطازج وتتبيلة طريق الحرير الشهيرة',
+          names: { ar: 'شاورما تركي', en: 'Turkish Doner Shawarma', ru: 'Турецкий Донер' },
+          descs: { 
+            ar: 'دونر شاورما بالخبز التركي المقرمش الطازج وتتبيلة طريق الحرير الشهيرة', 
+            en: 'Doner shawarma served in crusty Turkish bread with Silk Road spices', 
+            ru: 'Турецкий донер в свежем хрустящем багете со специями Великого Шелкового пути' 
+          },
           image: 'assets/images/shawarma_turkish.jpg',
           sizes: [
-            { name: 'M وسط', price: 90 },
-            { name: 'L كبير', price: 120 }
+            { names: { ar: 'M وسط', en: 'M Medium', ru: 'M Средний' }, price: 90 },
+            { names: { ar: 'L كبير', en: 'L Large', ru: 'L Большой' }, price: 120 }
           ]
         },
         {
           id: 'turkish_kebda',
-          name: 'كبدة تركي',
-          desc: 'كبدة شهية محضرة على النمط التركي بالخبز التركي المقرمش',
+          names: { ar: 'كبدة تركي', en: 'Turkish Style Liver', ru: 'Печень по-турецки' },
+          descs: { 
+            ar: 'كبدة شهية محضرة على النمط التركي بالخبز التركي المقرمش', 
+            en: 'Savory liver prepared in Turkish style served in fresh crusty bread', 
+            ru: 'Аппетитная печень по-турецки в хрустящем турецком хлебе' 
+          },
           image: 'assets/images/kebda_turkish.jpg',
           sizes: [
-            { name: 'M وسط', price: 80 },
-            { name: 'L كبير', price: 100 }
+            { names: { ar: 'M وسط', en: 'M Medium', ru: 'M Средний' }, price: 80 },
+            { names: { ar: 'L كبير', en: 'L Large', ru: 'L Большой' }, price: 100 }
           ]
         },
         {
           id: 'turkish_kofta',
-          name: 'كفتة تركي',
-          desc: 'ساندوتش كفتة تركي مشوية مع خضروات مشكلة وصوص الزعيم الخاص',
+          names: { ar: 'كفتة تركي', en: 'Turkish Kofta Sandwich', ru: 'Турецкие Котлеты Кёфте' },
+          descs: { 
+            ar: 'ساندوتش كفتة تركي مشوية مع خضروات مشكلة وصوص الزعيم الخاص', 
+            en: 'Grilled Turkish kofta patties in bread with fresh greens and sauces', 
+            ru: 'Сочные турецкие котлеты кёфте на гриле со свежими овощами и соусом' 
+          },
           image: 'assets/images/kofta_turkish.jpg',
           sizes: [
-            { name: 'M وسط', price: 80 },
-            { name: 'L كبير', price: 100 }
+            { names: { ar: 'M وسط', en: 'M Medium', ru: 'M Средний' }, price: 80 },
+            { names: { ar: 'L كبير', en: 'L Large', ru: 'L Большой' }, price: 100 }
           ]
         }
       ],
       uzbek: [
         {
           id: 'uzbek_shawarma',
-          name: 'شاورما أوزبيكي (خبز بخاري المميز)',
-          desc: 'ساندوتش شاورما أوزبيكي بخبز التندور الدائري المحمص، صوصات بخاري الحصرية ومذاق طريق الحرير',
+          names: { 
+            ar: 'شاورما أوزبيكي (خبز بخاري المميز)', 
+            en: 'Uzbek Signature Shawarma (Tandoor Bread)', 
+            ru: 'Узбекская шаурма (Фирменная лепешка Бухара)' 
+          },
+          descs: { 
+            ar: 'ساندوتش شاورما أوزبيكي بخبز التندور الدائري المحمص، صوصات بخاري الحصرية ومذاق طريق الحرير', 
+            en: 'Special Uzbek shawarma inside roasted traditional round tandoor bread with Bukhara signature sauce', 
+            ru: 'Уникальная узбекская шаурма в хрустящей тандырной лепешке с фирменными соусами Бухара' 
+          },
           image: 'assets/images/shawarma_uzbek.jpg',
           sizes: [
-            { name: 'M وسط', price: 100 },
-            { name: 'L كبير', price: 150 }
+            { names: { ar: 'M وسط', en: 'M Medium', ru: 'M Средняя' }, price: 100 },
+            { names: { ar: 'L كبير', en: 'L Large', ru: 'L Большая' }, price: 150 }
           ]
         }
       ],
       appetizers: [
         {
           id: 'sambousek',
-          name: 'سمبوسك مقرمشة',
-          desc: 'حبات سمبوسك ذهبية بحشوات شهية ومقرمشة ومتبلة بعناية',
+          names: { ar: 'سمبوسك مقرمشة', en: 'Crispy Sambousek', ru: 'Хрустящая Самбуса' },
+          descs: { 
+            ar: 'حبات سمبوسك ذهبية بحشوات شهية ومقرمشة ومتبلة بعناية', 
+            en: 'Golden crispy pastry pockets filled with savory stuffing', 
+            ru: 'Золотистые хрустящие пирожки самбуса с нежной сочной начинкой' 
+          },
           image: 'assets/images/sambousek.jpg',
           sizes: [
-            { name: '3 قطع', price: 50 },
-            { name: '6 قطع', price: 90 }
+            { names: { ar: '3 قطع', en: '3 Pcs', ru: '3 шт' }, price: 50 },
+            { names: { ar: '6 قطع', en: '6 Pcs', ru: '6 шт' }, price: 90 }
           ]
         }
       ],
       extras: [
-        { id: 'ext_fries', name: 'بطاطس مقلية فارم فرايتس', price: 35 },
-        { id: 'ext_white_sauce', name: 'صوص أبيض (تومية بخاري المميزة)', price: 10 },
-        { id: 'ext_red_sauce', name: 'صوص أحمر حار حكاية', price: 10 },
-        { id: 'ext_mozzarella', name: 'إضافة جبنة موتزاريلا ذائبة', price: 10 }
+        { 
+          id: 'ext_fries', 
+          names: { ar: 'بطاطس مقلية فارم فرايتس', en: 'Crispy French Fries (Farm Frites)', ru: 'Картофель Фри' }, 
+          price: 35 
+        },
+        { 
+          id: 'ext_white_sauce', 
+          names: { ar: 'صوص أبيض (تومية بخاري المميزة)', en: 'Bukhara White Garlic Sauce', ru: 'Белый чесночный соус Бухара' }, 
+          price: 10 
+        },
+        { 
+          id: 'ext_red_sauce', 
+          names: { ar: 'صوص أحمر حار حكاية', en: 'Spicy Red Hot Sauce', ru: 'Острый красный соус' }, 
+          price: 10 
+        },
+        { 
+          id: 'ext_mozzarella', 
+          names: { ar: 'إضافة جبنة موتزاريلا ذائبة', en: 'Melted Mozzarella Cheese Add-on', ru: 'Сыр Моцарелла' }, 
+          price: 10 
+        }
       ]
     };
 
-    // State
     let cart = [];
     let selectedSizes = {};
 
-    // Initialize Menu Cards
-    function renderSection(items, containerId, categoryLabel) {
+    function setLanguage(lang) {
+      currentLang = lang;
+      const t = translations[lang];
+
+      // Update HTML attributes
+      document.documentElement.lang = lang;
+      document.documentElement.dir = t.dir;
+
+      // Update active button state
+      document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
+      if (lang === 'ar') document.getElementById('btnLangAr').classList.add('active');
+      if (lang === 'en') document.getElementById('btnLangEn').classList.add('active');
+      if (lang === 'ru') document.getElementById('btnLangRu').classList.add('active');
+
+      // Update Header & Hero Text
+      document.getElementById('brandName').innerText = t.brandName;
+      document.getElementById('brandSub').innerText = t.brandSub;
+      document.getElementById('headerBranch').innerText = t.headerBranch;
+      document.getElementById('heroTag').innerText = t.heroTag;
+      document.getElementById('heroHeading').innerText = t.heroHeading;
+      document.getElementById('heroSlogan').innerText = t.heroSlogan;
+      document.getElementById('heroBranchText').innerText = t.heroBranchText;
+
+      // Update Features
+      document.getElementById('feat1').innerHTML = `<i class="fa-solid fa-leaf"></i> ${t.feat1}`;
+      document.getElementById('feat2').innerHTML = `<i class="fa-solid fa-drumstick-bite"></i> ${t.feat2}`;
+      document.getElementById('feat3').innerHTML = `<i class="fa-solid fa-fire"></i> ${t.feat3}`;
+      document.getElementById('feat4').innerHTML = `<i class="fa-solid fa-motorcycle"></i> ${t.feat4}`;
+
+      // Update Categories
+      document.querySelector('#catBtnAll span').innerText = t.catAll;
+      document.querySelector('#catBtnSyrian span').innerText = t.catSyrian;
+      document.querySelector('#catBtnTurkish span').innerText = t.catTurkish;
+      document.querySelector('#catBtnUzbek span').innerText = t.catUzbek;
+      document.querySelector('#catBtnApp span').innerText = t.catApp;
+      document.querySelector('#catBtnExtras span').innerText = t.catExtras;
+
+      // Update Section Headings
+      document.getElementById('secTitleSyrian').innerHTML = `<i class="fa-solid fa-scroll"></i> ${t.secSyrian}`;
+      document.getElementById('secTitleTurkish').innerHTML = `<i class="fa-solid fa-bread-slice"></i> ${t.secTurkish}`;
+      document.getElementById('secTitleUzbek').innerHTML = `<i class="fa-solid fa-crown"></i> ${t.secUzbek}`;
+      document.getElementById('secTitleApp').innerHTML = `<i class="fa-solid fa-cookie"></i> ${t.secApp}`;
+      document.getElementById('secTitleExtras').innerHTML = `<i class="fa-solid fa-plus-circle"></i> ${t.secExtras}`;
+
+      // Floating Cart & Modal Labels
+      document.getElementById('btnViewCartFloat').innerText = t.btnViewCartFloat;
+      document.getElementById('cartModalHeading').innerText = t.cartModalHeading;
+      document.getElementById('lblSubtotal').innerText = t.lblSubtotal;
+      document.getElementById('lblBranch').innerText = t.lblBranch;
+      document.getElementById('valBranch').innerText = t.valBranch;
+      document.getElementById('lblGrandTotal').innerText = t.lblGrandTotal;
+      document.getElementById('lblAvailBranch').innerText = t.lblAvailBranch;
+      document.getElementById('badgeBranchText').innerText = t.badgeBranchText;
+      document.getElementById('lblCustName').innerText = t.lblCustName;
+      document.getElementById('custName').placeholder = t.phCustName;
+      document.getElementById('lblCustPhone').innerText = t.lblCustPhone;
+      document.getElementById('custPhone').placeholder = t.phCustPhone;
+      document.getElementById('lblOrderType').innerText = t.lblOrderType;
+      document.getElementById('optDelivery').innerText = t.optDelivery;
+      document.getElementById('optTakeaway').innerText = t.optTakeaway;
+      document.getElementById('lblCustAddress').innerText = t.lblCustAddress;
+      document.getElementById('custAddress').placeholder = t.phCustAddress;
+      document.getElementById('lblOrderNotes').innerText = t.lblOrderNotes;
+      document.getElementById('custAddress').placeholder = t.phOrderNotes;
+      document.getElementById('btnSubmitWhatsapp').innerText = t.btnSubmitWhatsapp;
+      document.getElementById('footerDesc').innerText = t.footerDesc;
+      document.getElementById('footerCopy').innerText = t.footerCopy;
+
+      // Re-render menu items
+      renderAllSections();
+      updateCartUI();
+    }
+
+    function renderSection(items, containerId, categoryBadgeText) {
+      const t = translations[currentLang];
       const container = document.getElementById(containerId);
       container.innerHTML = items.map(item => {
-        const defaultSize = item.sizes[0];
+        const itemName = item.names[currentLang] || item.names.en;
+        const itemDesc = item.descs[currentLang] || item.descs.en;
+
         if (!selectedSizes[item.id]) {
-          selectedSizes[item.id] = defaultSize;
+          selectedSizes[item.id] = { 
+            name: item.sizes[0].names[currentLang] || item.sizes[0].names.en, 
+            price: item.sizes[0].price,
+            sizeObj: item.sizes[0]
+          };
         }
 
-        const sizeButtons = item.sizes.map((s, idx) => `
-          <div class="size-option ${idx === 0 ? 'selected' : ''}" 
-               onclick="selectSize('${item.id}', '${s.name}', ${s.price}, this)">
-            <span class="size-name">${s.name}</span>
-            <span class="size-price">${s.price} ج.م</span>
-          </div>
-        `).join('');
+        const sizeButtons = item.sizes.map((s, idx) => {
+          const sName = s.names[currentLang] || s.names.en;
+          const isSelected = selectedSizes[item.id]?.sizeObj === s || idx === 0;
+          return `
+            <div class="size-option ${isSelected ? 'selected' : ''}" 
+                 onclick="selectSize('${item.id}', '${sName}', ${s.price}, this, ${idx})">
+              <span class="size-name">${sName}</span>
+              <span class="size-price">${s.price} ${t.currency}</span>
+            </div>
+          `;
+        }).join('');
 
         return `
           <div class="product-card" data-item-id="${item.id}">
             <div class="card-top">
               <div class="card-img-wrap">
-                <img src="${item.image}" alt="${item.name}" loading="lazy">
+                <img src="${item.image}" alt="${itemName}" loading="lazy">
               </div>
               <div class="card-details">
-                <span class="card-category-badge">${categoryLabel}</span>
-                <h3>${item.name}</h3>
-                <p>${item.desc}</p>
+                <span class="card-category-badge">${categoryBadgeText}</span>
+                <h3>${itemName}</h3>
+                <p>${itemDesc}</p>
               </div>
             </div>
             <div class="card-actions">
               <div class="size-selector">
                 ${sizeButtons}
               </div>
-              <button class="add-to-cart-btn" onclick="addToCart('${item.id}', '${item.name}', '${item.image}')">
+              <button class="add-to-cart-btn" onclick="addToCart('${item.id}')">
                 <i class="fa-solid fa-plus"></i>
-                <span>أضف للسلة</span>
+                <span>${t.btnAddToCart}</span>
               </button>
             </div>
           </div>
@@ -1188,29 +1538,64 @@
     }
 
     function renderExtras() {
+      const t = translations[currentLang];
       const container = document.getElementById('extrasGrid');
-      container.innerHTML = menuData.extras.map(item => `
-        <div class="extra-card">
-          <div class="extra-info">
-            <h4>${item.name}</h4>
-            <span>${item.price} ج.م</span>
+      container.innerHTML = menuData.extras.map(item => {
+        const extName = item.names[currentLang] || item.names.en;
+        return `
+          <div class="extra-card">
+            <div class="extra-info">
+              <h4>${extName}</h4>
+              <span>${item.price} ${t.currency}</span>
+            </div>
+            <button class="extra-add-btn" onclick="addExtraToCart('${item.id}', '${extName}', ${item.price})">
+              <i class="fa-solid fa-plus"></i>
+            </button>
           </div>
-          <button class="extra-add-btn" onclick="addExtraToCart('${item.id}', '${item.name}', ${item.price})">
-            <i class="fa-solid fa-plus"></i>
-          </button>
-        </div>
-      `).join('');
+        `;
+      }).join('');
     }
 
-    function selectSize(itemId, sizeName, price, element) {
-      selectedSizes[itemId] = { name: sizeName, price: price };
+    function renderAllSections() {
+      const t = translations[currentLang];
+      renderSection(menuData.syrian, 'syrianGrid', t.catSyrian);
+      renderSection(menuData.turkish, 'turkishGrid', t.catTurkish);
+      renderSection(menuData.uzbek, 'uzbekGrid', t.catUzbek);
+      renderSection(menuData.appetizers, 'appetizersGrid', t.catApp);
+      renderExtras();
+    }
+
+    function selectSize(itemId, sizeName, price, element, sizeIdx) {
+      let item = null;
+      for (const cat in menuData) {
+        if (cat !== 'extras') {
+          const found = menuData[cat].find(i => i.id === itemId);
+          if (found) { item = found; break; }
+        }
+      }
+      const sizeObj = item ? item.sizes[sizeIdx] : null;
+      selectedSizes[itemId] = { name: sizeName, price: price, sizeObj: sizeObj };
       const parent = element.parentElement;
       parent.querySelectorAll('.size-option').forEach(el => el.classList.remove('selected'));
       element.classList.add('selected');
     }
 
-    function addToCart(itemId, itemName, itemImage) {
-      const size = selectedSizes[itemId];
+    function addToCart(itemId) {
+      let item = null;
+      for (const cat in menuData) {
+        if (cat !== 'extras') {
+          const found = menuData[cat].find(i => i.id === itemId);
+          if (found) { item = found; break; }
+        }
+      }
+      if (!item) return;
+
+      const size = selectedSizes[itemId] || { 
+        name: item.sizes[0].names[currentLang] || item.sizes[0].names.en, 
+        price: item.sizes[0].price 
+      };
+
+      const itemName = item.names[currentLang] || item.names.en;
       const cartItemId = `${itemId}_${size.name}`;
       
       const existing = cart.find(i => i.cartItemId === cartItemId);
@@ -1228,7 +1613,7 @@
       }
 
       updateCartUI();
-      showToast(`تمت إضافة "${itemName} (${size.name})" إلى السلة`);
+      showToast(translations[currentLang].toastAdded);
     }
 
     function addExtraToCart(id, name, price) {
@@ -1241,37 +1626,36 @@
           cartItemId: cartItemId,
           id: id,
           name: name,
-          sizeName: 'إضافة',
+          sizeName: (currentLang === 'ar' ? 'إضافة' : currentLang === 'ru' ? 'Добавка' : 'Add-on'),
           price: price,
           qty: 1
         });
       }
       updateCartUI();
-      showToast(`تمت إضافة "${name}" إلى السلة`);
+      showToast(translations[currentLang].toastAdded);
     }
 
     function updateCartUI() {
+      const t = translations[currentLang];
       const totalCount = cart.reduce((sum, i) => sum + i.qty, 0);
       const totalPrice = cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
 
-      // Header Badge
       document.getElementById('cartBadgeHeader').innerText = totalCount;
 
-      // Sticky Bottom Bar
       const floatingBar = document.getElementById('floatingCartBar');
       if (totalCount > 0) {
         floatingBar.style.display = 'flex';
-        document.getElementById('cartCountSummary').innerText = `${totalCount} عناصر في السلة`;
-        document.getElementById('cartTotalSummary').innerText = `${totalPrice} ج.م`;
+        document.getElementById('cartCountSummary').innerText = `${totalCount} ${t.itemsInCart}`;
+        document.getElementById('cartTotalSummary').innerText = `${totalPrice} ${t.currency}`;
       } else {
         floatingBar.style.display = 'none';
       }
 
-      // Render items inside modal
       renderCartModalBody(totalCount, totalPrice);
     }
 
     function renderCartModalBody(totalCount, totalPrice) {
+      const t = translations[currentLang];
       const container = document.getElementById('cartItemsContainer');
       const summaryBox = document.getElementById('cartSummaryBox');
       const orderForm = document.getElementById('orderForm');
@@ -1280,7 +1664,7 @@
         container.innerHTML = `
           <div class="empty-cart-state">
             <i class="fa-solid fa-basket-shopping"></i>
-            <p>سلتك فارغة حالياً. تصفح القائمة واختر وجباتك المفضلة!</p>
+            <p>${t.emptyCartMsg}</p>
           </div>
         `;
         summaryBox.style.display = 'none';
@@ -1290,21 +1674,21 @@
           <div class="cart-item">
             <div>
               <div class="cart-item-name">${item.name}</div>
-              <div class="cart-item-meta">${item.sizeName} • ${item.price} ج.م للواحد</div>
+              <div class="cart-item-meta">${item.sizeName} • ${item.price} ${t.currency}</div>
             </div>
             <div class="cart-item-actions">
               <button class="qty-btn" onclick="changeQty('${item.cartItemId}', -1)">-</button>
               <span class="qty-count">${item.qty}</span>
               <button class="qty-btn" onclick="changeQty('${item.cartItemId}', 1)">+</button>
-              <span style="font-weight:800; min-width:60px; text-align:left; margin-right:8px; color:var(--primary-red);">${item.price * item.qty} ج.م</span>
+              <span style="font-weight:800; min-width:65px; text-align:center; color:var(--primary-red);">${item.price * item.qty} ${t.currency}</span>
             </div>
           </div>
         `).join('');
 
         summaryBox.style.display = 'block';
         orderForm.style.display = 'flex';
-        document.getElementById('subtotalVal').innerText = `${totalPrice} ج.م`;
-        document.getElementById('grandTotalVal').innerText = `${totalPrice} ج.م`;
+        document.getElementById('subtotalVal').innerText = `${totalPrice} ${t.currency}`;
+        document.getElementById('grandTotalVal').innerText = `${totalPrice} ${t.currency}`;
       }
     }
 
@@ -1345,7 +1729,7 @@
       toast.classList.add('show');
       setTimeout(() => {
         toast.classList.remove('show');
-      }, 2500);
+      }, 2300);
     }
 
     function filterCategory(cat, btn) {
@@ -1370,40 +1754,41 @@
       e.preventDefault();
       if (cart.length === 0) return;
 
+      const t = translations[currentLang];
       const name = document.getElementById('custName').value.trim();
       const phone = document.getElementById('custPhone').value.trim();
       const orderType = document.getElementById('orderType').value;
-      const orderTypeArabic = orderType === 'delivery' ? 'توصيل دليفري (مدينة نصر)' : 'استلام من الفرع (تيك واي)';
+      const orderTypeTxt = orderType === 'delivery' 
+        ? (currentLang === 'ar' ? 'توصيل دليفري (مدينة نصر)' : currentLang === 'ru' ? 'Доставка курьером (Наср Сити)' : 'Home Delivery (Nasr City)')
+        : (currentLang === 'ar' ? 'استلام من المطعم (تيك واي)' : currentLang === 'ru' ? 'Самовывоз из ресторана' : 'Takeaway (Branch Pickup)');
+      
       const address = document.getElementById('custAddress').value.trim();
       const notes = document.getElementById('orderNotes').value.trim();
-
       const totalPrice = cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
 
-      // Build WhatsApp Message
-      let itemsListText = cart.map(i => `▪️ ${i.name} (${i.sizeName}) × ${i.qty} = ${i.price * i.qty} ج.م`).join('\n');
+      let itemsListText = cart.map(i => `▪️ ${i.name} (${i.sizeName}) × ${i.qty} = ${i.price * i.qty} ${t.currency}`).join('\n');
 
-      let message = `*طلب جديد من موقع مطعم بخاري 🌯🔥*\n` +
+      let message = `*طلب جديد من موقع مطعم بخاري / Bukhara Order 🌯🔥*\n` +
                     `--------------------------------\n` +
-                    `*الاسم:* ${name}\n` +
-                    `*الهاتف:* ${phone}\n` +
-                    `*الفرع:* فرع مدينة نصر الوحيد\n` +
-                    `*طريقة الاستلام:* ${orderTypeArabic}\n`;
+                    `*الاسم / Name:* ${name}\n` +
+                    `*الهاتف / Phone:* ${phone}\n` +
+                    `*الفرع / Branch:* فرع مدينة نصر الوحيد (Nasr City)\n` +
+                    `*نوع الطلب / Type:* ${orderTypeTxt}\n`;
 
       if (orderType === 'delivery' && address) {
-        message += `*العنوان:* ${address}\n`;
+        message += `*العنوان / Address:* ${address}\n`;
       }
 
       if (notes) {
-        message += `*ملاحظات:* ${notes}\n`;
+        message += `*ملاحظات / Notes:* ${notes}\n`;
       }
 
       message += `--------------------------------\n` +
-                 `*تفاصيل الطلب:*\n${itemsListText}\n` +
+                 `*الأصناف المطلوبة / Ordered Items:*\n${itemsListText}\n` +
                  `--------------------------------\n` +
-                 `*المجموع الكلي:* ${totalPrice} ج.م\n` +
-                 `شكراً لاختياركم مطعم بخاري!`;
+                 `*المجموع الكلي / Grand Total:* ${totalPrice} ${t.currency}\n` +
+                 `Language: ${currentLang.toUpperCase()}`;
 
-      // Official WhatsApp Number from the menu (01115694699)
       const restaurantWhatsApp = '201115694699';
       const encodedMsg = encodeURIComponent(message);
       const waUrl = `https://api.whatsapp.com/send?phone=${restaurantWhatsApp}&text=${encodedMsg}`;
@@ -1411,19 +1796,14 @@
       window.open(waUrl, '_blank');
     }
 
-    // Modal click out to close
     document.getElementById('cartModal').addEventListener('click', (e) => {
       if (e.target.id === 'cartModal') {
         closeCartModal();
       }
     });
 
-    // Initial Load
-    renderSection(menuData.syrian, 'syrianGrid', 'سوري');
-    renderSection(menuData.turkish, 'turkishGrid', 'تركي');
-    renderSection(menuData.uzbek, 'uzbekGrid', 'أوزبيكي مميز');
-    renderSection(menuData.appetizers, 'appetizersGrid', 'مقبلات');
-    renderExtras();
+    // Start with Arabic
+    setLanguage('ar');
   </script>
 </body>
 </html>
