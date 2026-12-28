@@ -925,6 +925,7 @@
     <button class="cat-btn" onclick="filterCategory('syrian', this)" id="catBtnSyrian"><i class="fa-solid fa-scroll"></i> <span>ساندوتشات سوري</span></button>
     <button class="cat-btn" onclick="filterCategory('turkish', this)" id="catBtnTurkish"><i class="fa-solid fa-bread-slice"></i> <span>ساندوتشات تركي</span></button>
     <button class="cat-btn" onclick="filterCategory('uzbek', this)" id="catBtnUzbek"><i class="fa-solid fa-crown"></i> <span>شاورما أوزبيكي</span></button>
+    <button class="cat-btn" onclick="filterCategory('main_dishes', this)" id="catBtnMainDishes"><i class="fa-solid fa-bowl-food"></i> <span>أطباق رئيسية وشوربة</span></button>
     <button class="cat-btn" onclick="filterCategory('appetizers', this)" id="catBtnApp"><i class="fa-solid fa-cookie"></i> <span>المقبلات والسمبوسك</span></button>
     <button class="cat-btn" onclick="filterCategory('extras', this)" id="catBtnExtras"><i class="fa-solid fa-pepper-hot"></i> <span>الإضافات والصوصات</span></button>
   </div>
@@ -948,6 +949,12 @@
     <div class="menu-section" data-section="uzbek">
       <h2 class="section-title" id="secTitleUzbek"><i class="fa-solid fa-crown"></i> صنف بخاري المميز (Uzbek Signature)</h2>
       <div class="products-grid" id="uzbekGrid"></div>
+    </div>
+
+    <!-- Main Dishes & Soups Section -->
+    <div class="menu-section" data-section="main_dishes">
+      <h2 class="section-title" id="secTitleMainDishes"><i class="fa-solid fa-bowl-food"></i> الأطباق الرئيسية والشوربة (Main Dishes &amp; Soups)</h2>
+      <div class="products-grid" id="mainDishesGrid"></div>
     </div>
 
     <!-- Appetizers Section -->
@@ -991,8 +998,12 @@
 
         <div id="cartSummaryBox" class="cart-summary" style="display: none;">
           <div class="summary-row">
-            <span id="lblSubtotal">مجموع الأصناف:</span>
+            <span id="lblSubtotal">مجموع الأصناف (خارج التوصيل):</span>
             <span id="subtotalVal">0 EGP</span>
+          </div>
+          <div class="summary-row" id="deliveryFeeRow">
+            <span id="lblDeliveryFee">تكلفة التوصيل:</span>
+            <span id="deliveryFeeVal">30 EGP</span>
           </div>
           <div class="summary-row">
             <span id="lblBranch">الفرع:</span>
@@ -1029,6 +1040,17 @@
             <select id="orderType" class="form-control" onchange="toggleAddressField(this.value)">
               <option value="delivery" id="optDelivery">توصيل دليفري (مدينة نصر والمناطق المجاورة)</option>
               <option value="takeaway" id="optTakeaway">استلام من المطعم (تيك واي)</option>
+            </select>
+          </div>
+
+          <div class="form-group" id="deliveryZoneGroup">
+            <label for="deliveryZone" id="lblDeliveryZone">نطاق / منطقة التوصيل *</label>
+            <select id="deliveryZone" class="form-control" onchange="updateCartUI()">
+              <option value="tenth">العاشر مدينة نصر (30 ج.م)</option>
+              <option value="zahraa">الزهراء (40 ج.م)</option>
+              <option value="seventh">الحي السابع (50 ج.م)</option>
+              <option value="gardenia">جاردينيا (40 ج.م)</option>
+              <option value="tabba">التبة (15 ج.م)</option>
             </select>
           </div>
 
@@ -1103,11 +1125,13 @@
         catSyrian: 'ساندوتشات سوري',
         catTurkish: 'ساندوتشات تركي',
         catUzbek: 'شاورما أوزبيكي',
+        catMainDishes: 'أطباق رئيسية وشوربة',
         catApp: 'المقبلات والسمبوسك',
         catExtras: 'الإضافات والصوصات',
         secSyrian: 'الأصناف السوري (Syrian Wraps)',
         secTurkish: 'الأصناف التركي (Turkish Bread)',
         secUzbek: 'صنف بخاري المميز (Uzbek Signature)',
+        secMainDishes: 'الأطباق الرئيسية والشوربة (Main Dishes & Soups)',
         secApp: 'المقبلات (Appetizers)',
         secExtras: 'الإضافات والصوصات (Add-ons & Sauces)',
         btnAddToCart: 'أضف للسلة',
@@ -1115,10 +1139,13 @@
         btnViewCartFloat: 'عرض الطلب وإتمام الشراء',
         cartModalHeading: 'سلة طلبات بخاري',
         emptyCartMsg: 'سلتك فارغة حالياً. تصفح القائمة واختر وجباتك المفضلة!',
-        lblSubtotal: 'مجموع الأصناف:',
+        lblSubtotal: 'مجموع الأصناف (خارج التوصيل):',
+        lblDeliveryFee: 'تكلفة التوصيل:',
+        lblDeliveryZone: 'نطاق / منطقة التوصيل *',
         lblBranch: 'الفرع:',
         valBranch: 'مدينة نصر (Cairo)',
-        lblGrandTotal: 'المجموع الكلي:',
+        lblGrandTotal: 'المجموع الكلي (شامل التوصيل):',
+        lblGrandTotalTakeaway: 'المجموع الكلي:',
         lblAvailBranch: 'الفرع المتاح',
         badgeBranchText: 'فرع مدينة نصر الوحيد (Nasr City Branch)',
         lblCustName: 'اسم العميل بالكامل *',
@@ -1131,7 +1158,7 @@
         lblCustAddress: 'عنوان التوصيل بالتفصيل *',
         phCustAddress: 'المنطقة، اسم الشارع، رقم العمارة، الشقة',
         lblOrderNotes: 'ملاحظات إضافية على الطلب',
-        phOrderNotes: 'بدون مخلل، صصوص زيادة...',
+        phOrderNotes: 'بدون مخلل، صوص زيادة...',
         btnSubmitWhatsapp: 'تأكيد وإرسال الطلب عبر الواتساب',
         footerDesc: 'أشهى أنواع الشاورما التركية والسورية والأوزبكية',
         footerCopy: 'جميع الحقوق محفوظة © مطعم بخاري - فرع مدينة نصر 2026',
@@ -1155,11 +1182,13 @@
         catSyrian: 'Syrian Wraps',
         catTurkish: 'Turkish Bread',
         catUzbek: 'Uzbek Signature',
+        catMainDishes: 'Main Dishes & Soups',
         catApp: 'Appetizers & Sambousek',
         catExtras: 'Add-ons & Sauces',
         secSyrian: 'Syrian Wraps',
         secTurkish: 'Turkish Bread Sandwiches',
         secUzbek: 'Uzbek Signature Shawarma',
+        secMainDishes: 'Main Dishes & Soups',
         secApp: 'Appetizers',
         secExtras: 'Add-ons & Sauces',
         btnAddToCart: 'Add to Cart',
@@ -1167,10 +1196,13 @@
         btnViewCartFloat: 'View Order & Checkout',
         cartModalHeading: 'Bukhara Order Basket',
         emptyCartMsg: 'Your basket is currently empty. Explore our delicious menu!',
-        lblSubtotal: 'Subtotal:',
+        lblSubtotal: 'Items Subtotal (excl. delivery):',
+        lblDeliveryFee: 'Delivery Fee:',
+        lblDeliveryZone: 'Delivery Zone *',
         lblBranch: 'Branch:',
         valBranch: 'Nasr City (Cairo)',
-        lblGrandTotal: 'Grand Total:',
+        lblGrandTotal: 'Grand Total (incl. delivery):',
+        lblGrandTotalTakeaway: 'Grand Total:',
         lblAvailBranch: 'Available Branch',
         badgeBranchText: 'Nasr City Sole Branch',
         lblCustName: 'Full Name *',
@@ -1207,11 +1239,13 @@
         catSyrian: 'Сирийская в лаваше',
         catTurkish: 'Турецкая в хлебе',
         catUzbek: 'Узбекская фирменная',
+        catMainDishes: 'Основные блюда и супы',
         catApp: 'Закуски и Самбуса',
         catExtras: 'Добавки и Соусы',
         secSyrian: 'Сирийская шаурма (В лаваше)',
         secTurkish: 'Турецкая шаурма (В турецком хлебе)',
         secUzbek: 'Фирменная узбекская шаурма',
+        secMainDishes: 'Основные блюда и супы',
         secApp: 'Закуски',
         secExtras: 'Добавки и соусы',
         btnAddToCart: 'В корзину',
@@ -1219,10 +1253,13 @@
         btnViewCartFloat: 'Оформить заказ',
         cartModalHeading: 'Корзина заказов Бухара',
         emptyCartMsg: 'Ваша корзина пуста. Выберите любимые блюда из меню!',
-        lblSubtotal: 'Сумма заказа:',
+        lblSubtotal: 'Сумма заказа (без доставки):',
+        lblDeliveryFee: 'Стоимость доставки:',
+        lblDeliveryZone: 'Зона доставки *',
         lblBranch: 'Филиал:',
         valBranch: 'Наср Сити (Каир)',
-        lblGrandTotal: 'Итого к оплате:',
+        lblGrandTotal: 'Итого к оплате (с доставкой):',
+        lblGrandTotalTakeaway: 'Итого к оплате:',
         lblAvailBranch: 'Доступный филиал',
         badgeBranchText: 'Единственный филиал в Наср Сити',
         lblCustName: 'ФИО / Имя заказчика *',
@@ -1368,6 +1405,60 @@
           ]
         }
       ],
+      main_dishes: [
+        {
+          id: 'bukhara_rice',
+          names: { ar: 'أرز بخاري', en: 'Bukhara Rice (Plov)', ru: 'Плов Бухарский' },
+          descs: {
+            ar: 'أرز بخاري أصلي مطهو بالبهارات والجزر والزبيب وقطع اللحم الطرية',
+            en: 'Traditional Bukhara rice (Plov) cooked with tender beef, carrots, raisins, and aromatic spices',
+            ru: 'Традиционный бухарский плов с нежной говядиной, морковью, изюмом и ароматными специями'
+          },
+          image: 'assets/images/bukhara_rice.jpg',
+          sizes: [
+            { names: { ar: 'طبق كامل', en: 'Full Plate', ru: 'Порция' }, price: 130 }
+          ]
+        },
+        {
+          id: 'kazan_kebab',
+          names: { ar: 'كازان كباب', en: 'Kazan Kebab', ru: 'Казан-Кебаб' },
+          descs: {
+            ar: 'دجاج محمر ومقرمش على طريقة الكازان يقدم مع البطاطس المهروسة بالأعشاب',
+            en: 'Crispy golden Kazan-style chicken served with creamy herbed mashed potatoes',
+            ru: 'Хрустящая золотистая курица казан-кебаб с нежным картофельным пюре и зеленью'
+          },
+          image: 'assets/images/kazan_kebab.jpg',
+          sizes: [
+            { names: { ar: 'طبق كامل', en: 'Full Plate', ru: 'Порция' }, price: 130 }
+          ]
+        },
+        {
+          id: 'lagman_noodles',
+          names: { ar: 'مكرونة لاجمان', en: 'Lagman Noodles', ru: 'Лагман' },
+          descs: {
+            ar: 'مكرونة لاجمان يدوية بصلصة الطماطم الغنية مع قطع اللحم والخضروات الطازجة',
+            en: 'Hand-pulled Lagman noodles in rich tomato sauce with tender beef and fresh vegetables',
+            ru: 'Домашняя лапша лагман в насыщенном томатном соусе с говядиной и свежими овощами'
+          },
+          image: 'assets/images/lagman_noodles.jpg',
+          sizes: [
+            { names: { ar: 'طبق كامل', en: 'Full Plate', ru: 'Порция' }, price: 130 }
+          ]
+        },
+        {
+          id: 'chicken_soup',
+          names: { ar: 'شوربة دجاج', en: 'Chicken Soup', ru: 'Куриный суп (Шурпа)' },
+          descs: {
+            ar: 'شوربة دجاج دافئة وغنية مع قطع البطاطس والجزر والفلفل والشبت الطازج',
+            en: 'Warm hearty chicken soup with potatoes, carrots, bell peppers, and fresh dill',
+            ru: 'Наваристый куриный суп шурпа с картофелем, морковью, перцем и свежей зеленью'
+          },
+          image: 'assets/images/chicken_soup.jpg',
+          sizes: [
+            { names: { ar: 'طبق', en: 'Bowl', ru: 'Порция' }, price: 90 }
+          ]
+        }
+      ],
       appetizers: [
         {
           id: 'sambousek',
@@ -1408,8 +1499,42 @@
       ]
     };
 
+    const deliveryZones = {
+      tenth: { fee: 30, names: { ar: 'العاشر مدينة نصر', en: '10th District, Nasr City', ru: '10-й район, Наср Сити' } },
+      zahraa: { fee: 40, names: { ar: 'الزهراء', en: 'Al-Zahraa', ru: 'Аль-Захра' } },
+      seventh: { fee: 50, names: { ar: 'الحي السابع', en: '7th District', ru: '7-й район' } },
+      gardenia: { fee: 40, names: { ar: 'جاردينيا', en: 'Gardenia', ru: 'Гардения' } },
+      tabba: { fee: 15, names: { ar: 'التبة', en: 'El-Tabba', ru: 'Эль-Табба' } }
+    };
+
     let cart = [];
     let selectedSizes = {};
+
+    function renderDeliveryZoneOptions() {
+      const t = translations[currentLang];
+      const select = document.getElementById('deliveryZone');
+      const currentVal = select.value || 'tenth';
+      select.innerHTML = Object.entries(deliveryZones).map(([key, zone]) => {
+        const label = zone.names[currentLang] || zone.names.en;
+        return `<option value="${key}">${label} (${zone.fee} ${t.currency})</option>`;
+      }).join('');
+      select.value = currentVal;
+    }
+
+    function getDeliveryInfo() {
+      const orderType = document.getElementById('orderType').value;
+      if (orderType !== 'delivery') {
+        return { isDelivery: false, fee: 0, zoneKey: null, zoneName: '' };
+      }
+      const zoneKey = document.getElementById('deliveryZone').value || 'tenth';
+      const zone = deliveryZones[zoneKey] || deliveryZones.tenth;
+      return {
+        isDelivery: true,
+        fee: zone.fee,
+        zoneKey,
+        zoneName: zone.names[currentLang] || zone.names.en
+      };
+    }
 
     function setLanguage(lang) {
       currentLang = lang;
@@ -1445,6 +1570,7 @@
       document.querySelector('#catBtnSyrian span').innerText = t.catSyrian;
       document.querySelector('#catBtnTurkish span').innerText = t.catTurkish;
       document.querySelector('#catBtnUzbek span').innerText = t.catUzbek;
+      document.querySelector('#catBtnMainDishes span').innerText = t.catMainDishes;
       document.querySelector('#catBtnApp span').innerText = t.catApp;
       document.querySelector('#catBtnExtras span').innerText = t.catExtras;
 
@@ -1452,6 +1578,7 @@
       document.getElementById('secTitleSyrian').innerHTML = `<i class="fa-solid fa-scroll"></i> ${t.secSyrian}`;
       document.getElementById('secTitleTurkish').innerHTML = `<i class="fa-solid fa-bread-slice"></i> ${t.secTurkish}`;
       document.getElementById('secTitleUzbek').innerHTML = `<i class="fa-solid fa-crown"></i> ${t.secUzbek}`;
+      document.getElementById('secTitleMainDishes').innerHTML = `<i class="fa-solid fa-bowl-food"></i> ${t.secMainDishes}`;
       document.getElementById('secTitleApp').innerHTML = `<i class="fa-solid fa-cookie"></i> ${t.secApp}`;
       document.getElementById('secTitleExtras').innerHTML = `<i class="fa-solid fa-plus-circle"></i> ${t.secExtras}`;
 
@@ -1459,9 +1586,10 @@
       document.getElementById('btnViewCartFloat').innerText = t.btnViewCartFloat;
       document.getElementById('cartModalHeading').innerText = t.cartModalHeading;
       document.getElementById('lblSubtotal').innerText = t.lblSubtotal;
+      document.getElementById('lblDeliveryFee').innerText = t.lblDeliveryFee;
+      document.getElementById('lblDeliveryZone').innerText = t.lblDeliveryZone;
       document.getElementById('lblBranch').innerText = t.lblBranch;
       document.getElementById('valBranch').innerText = t.valBranch;
-      document.getElementById('lblGrandTotal').innerText = t.lblGrandTotal;
       document.getElementById('lblAvailBranch').innerText = t.lblAvailBranch;
       document.getElementById('badgeBranchText').innerText = t.badgeBranchText;
       document.getElementById('lblCustName').innerText = t.lblCustName;
@@ -1474,11 +1602,12 @@
       document.getElementById('lblCustAddress').innerText = t.lblCustAddress;
       document.getElementById('custAddress').placeholder = t.phCustAddress;
       document.getElementById('lblOrderNotes').innerText = t.lblOrderNotes;
-      document.getElementById('custAddress').placeholder = t.phOrderNotes;
+      document.getElementById('orderNotes').placeholder = t.phOrderNotes;
       document.getElementById('btnSubmitWhatsapp').innerText = t.btnSubmitWhatsapp;
       document.getElementById('footerDesc').innerText = t.footerDesc;
       document.getElementById('footerCopy').innerText = t.footerCopy;
 
+      renderDeliveryZoneOptions();
       // Re-render menu items
       renderAllSections();
       updateCartUI();
@@ -1561,6 +1690,7 @@
       renderSection(menuData.syrian, 'syrianGrid', t.catSyrian);
       renderSection(menuData.turkish, 'turkishGrid', t.catTurkish);
       renderSection(menuData.uzbek, 'uzbekGrid', t.catUzbek);
+      renderSection(menuData.main_dishes, 'mainDishesGrid', t.catMainDishes);
       renderSection(menuData.appetizers, 'appetizersGrid', t.catApp);
       renderExtras();
     }
@@ -1687,8 +1817,20 @@
 
         summaryBox.style.display = 'block';
         orderForm.style.display = 'flex';
+        const deliveryInfo = getDeliveryInfo();
+        const grandTotal = totalPrice + deliveryInfo.fee;
+
         document.getElementById('subtotalVal').innerText = `${totalPrice} ${t.currency}`;
-        document.getElementById('grandTotalVal').innerText = `${totalPrice} ${t.currency}`;
+        const deliveryRow = document.getElementById('deliveryFeeRow');
+        if (deliveryInfo.isDelivery) {
+          deliveryRow.style.display = 'flex';
+          document.getElementById('deliveryFeeVal').innerText = `${deliveryInfo.fee} ${t.currency} (${deliveryInfo.zoneName})`;
+          document.getElementById('lblGrandTotal').innerText = t.lblGrandTotal;
+        } else {
+          deliveryRow.style.display = 'none';
+          document.getElementById('lblGrandTotal').innerText = t.lblGrandTotalTakeaway;
+        }
+        document.getElementById('grandTotalVal').innerText = `${grandTotal} ${t.currency}`;
       }
     }
 
@@ -1713,14 +1855,18 @@
 
     function toggleAddressField(val) {
       const group = document.getElementById('addressGroup');
+      const zoneGroup = document.getElementById('deliveryZoneGroup');
       const input = document.getElementById('custAddress');
       if (val === 'takeaway') {
         group.style.display = 'none';
+        zoneGroup.style.display = 'none';
         input.removeAttribute('required');
       } else {
         group.style.display = 'flex';
+        zoneGroup.style.display = 'flex';
         input.setAttribute('required', 'true');
       }
+      updateCartUI();
     }
 
     function showToast(msg) {
@@ -1764,7 +1910,9 @@
       
       const address = document.getElementById('custAddress').value.trim();
       const notes = document.getElementById('orderNotes').value.trim();
-      const totalPrice = cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
+      const subtotal = cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
+      const deliveryInfo = getDeliveryInfo();
+      const grandTotal = subtotal + deliveryInfo.fee;
 
       let itemsListText = cart.map(i => `▪️ ${i.name} (${i.sizeName}) × ${i.qty} = ${i.price * i.qty} ${t.currency}`).join('\n');
 
@@ -1775,8 +1923,11 @@
                     `*الفرع / Branch:* فرع مدينة نصر الوحيد (Nasr City)\n` +
                     `*نوع الطلب / Type:* ${orderTypeTxt}\n`;
 
-      if (orderType === 'delivery' && address) {
-        message += `*العنوان / Address:* ${address}\n`;
+      if (deliveryInfo.isDelivery) {
+        message += `*نطاق التوصيل / Zone:* ${deliveryInfo.zoneName}\n`;
+        if (address) {
+          message += `*العنوان / Address:* ${address}\n`;
+        }
       }
 
       if (notes) {
@@ -1786,7 +1937,13 @@
       message += `--------------------------------\n` +
                  `*الأصناف المطلوبة / Ordered Items:*\n${itemsListText}\n` +
                  `--------------------------------\n` +
-                 `*المجموع الكلي / Grand Total:* ${totalPrice} ${t.currency}\n` +
+                 `*تكلفة الأصناف (خارج التوصيل) / Items Subtotal:* ${subtotal} ${t.currency}\n`;
+
+      if (deliveryInfo.isDelivery) {
+        message += `*تكلفة التوصيل / Delivery Fee (${deliveryInfo.zoneName}):* ${deliveryInfo.fee} ${t.currency}\n`;
+      }
+
+      message += `*التكلفة الكلية / Grand Total:* ${grandTotal} ${t.currency}\n` +
                  `Language: ${currentLang.toUpperCase()}`;
 
       const restaurantWhatsApp = '201115694699';
